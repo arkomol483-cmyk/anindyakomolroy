@@ -288,13 +288,7 @@ const categories = {
 
             ["Daily Use Words",
             "Learn common English words used in everyday life."],
-
-            ["Synonyms and Antonyms",
-            "Learn words with similar and opposite meanings."],
-
-            ["Parts of Speech",
-            "Understand the different classes of English words."],
-
+        
             ["Word Forms",
             "Learn noun, verb, adjective and adverb forms of words."],
 
@@ -457,6 +451,7 @@ const categories = {
 };
 
 
+
 /* SHOW SELECTED CATEGORY */
 
 function openCategory(id) {
@@ -476,13 +471,19 @@ function openCategory(id) {
 
         button.className = "topic-btn";
 
-        button.innerHTML =
-        (index + 1) + ". " + topic[0] +
-        ' <span class="arrow">➜</span>';
+        button.textContent = (index + 1) + ". " + topic[0] + " ➜";
 
         button.onclick = function() {
 
-            openLesson(topic[0], topic[1]);
+            if (id === "vocabulary" && index === 0) {
+
+                window.location.assign("daily-words.html");
+
+            } else {
+
+                openLesson(topic[0], topic[1]);
+
+            }
 
         };
 
@@ -493,6 +494,7 @@ function openCategory(id) {
     showPage("topicMenu");
 
 }
+
 
 
 /* OPEN LESSON */
