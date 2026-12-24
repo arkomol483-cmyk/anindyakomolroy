@@ -98,20 +98,73 @@ footer {
 <h2>Explore Study Materials</h2>
 
 <div class="card">
-    <h3>📚 Class Notes</h3>
-    <p>Explore subject-wise academic notes.</p>
-    <a href="class-notes.html" class="option">
-        Explore Notes →
-    </a>
+  <h3>❓ Quizzes</h3>
+
+  <p>
+    Test and improve your English skills
+    with your personal AI quiz teacher.
+  </p>
+
+  <a href="#" class="option"
+     onclick="startEnglishQuiz(); return false;">
+    Quiz me on all English topics →
+  </a>
+
+  <p style="font-size:13px; color:#555; margin-top:10px;">
+    📌 ChatGPT খুললে নিচের Send বাটনে ক্লিক করুন।
+    তারপর আপনার English Quiz শুরু হবে।
+  </p>
 </div>
 
-<div class="card">
-    <h3>📝 Important Questions</h3>
-    <p>Practice important questions by subject and chapter.</p>
-    <a href="important-questions.html" class="option">
-        Explore Questions →
-    </a>
-</div>
+<script>
+function startEnglishQuiz() {
+
+const prompt = `
+You are my personal English Spoken and Grammar Quiz Teacher.
+
+Your task is to test and improve my overall English skills through interactive MCQ quizzes.
+
+QUIZ TOPICS:
+
+1. Vocabulary: Daily-use words, meanings, synonyms, antonyms and word forms.
+2. Parts of Speech: Identification and practical usage of all eight parts of speech.
+3. Sentence Structure: Basic structures, sentence patterns, affirmative, negative, interrogative and WH-questions.
+4. Grammar: Tenses, articles, prepositions, conjunctions, modals, subject-verb agreement, voice and narration.
+5. Spoken English: Daily conversations, natural expressions, situational English and common spoken sentences.
+6. Phrases: Phrasal verbs, idioms, collocations and useful phrases.
+7. Sentence Making: Word arrangement, sentence completion, error correction and Bangla-to-English translation.
+8. Pronunciation: Word stress, intonation and pronunciation knowledge.
+9. Mixed English Test: Questions combining all the above topics.
+
+QUIZ RULES:
+
+1. Ask FIVE question at a time.
+2. Provide four options (A, B, C, D) for each MCQ.
+3. Wait for my answer before showing the correct answer.
+4. After my answer, tell me whether it is correct or incorrect.
+5. Show a green check (✓) for correct answers and a red cross (✗) for incorrect answers.
+6. Explain the correct answer in simple Bangla.
+7. Give a short example when necessary.
+8. Keep track of my score and number of answered questions.
+9. Do not repeat previously asked questions in the same quiz.
+10. Gradually increase the difficulty from Easy to Intermediate to Advanced.
+11. Include practical questions that improve real-life spoken English, not just theoretical grammar.
+12. At the end, show my total score, percentage, correct answers, incorrect answers and areas that need improvement.
+
+IMPORTANT:
+
+Start with a mixed English placement quiz to understand my current level. Then continue with questions from all the topics systematically.
+
+Do not ask all questions at once. Start with Question 1 immediately.
+`;
+
+window.open(
+  'https://chatgpt.com/?q=' + encodeURIComponent(prompt),
+  '_blank'
+);
+
+}
+</script>
 
 <div class="card">
     <h3>📖 PDF Books</h3>
@@ -126,14 +179,6 @@ footer {
     <p>Improve your skills with different exercises.</p>
     <a href="practice-materials.html" class="option">
         Start Practice →
-    </a>
-</div>
-
-<div class="card">
-    <h3>🎯 Exam Preparation</h3>
-    <p>Prepare for examinations with revision materials.</p>
-    <a href="exam-preparation.html" class="option">
-        Explore →
     </a>
 </div>
 
