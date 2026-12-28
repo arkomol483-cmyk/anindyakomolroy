@@ -1,0 +1,4720 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Forms | AK Smart Learning Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#172033}
+header{background:linear-gradient(120deg,#123b70,#087eaa);color:white;text-align:center;padding:28px 14px}
+header h1{margin:0;font-size:27px}header p{margin:10px 0 0;font-size:16px}
+main{max-width:1100px;margin:22px auto;padding:0 12px}
+#search{width:100%;padding:16px;border:1px solid #cbd5e1;border-radius:13px;font-size:17px;margin-bottom:14px}
+.note{background:#e7f1ff;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:14px;line-height:1.6}
+#count{font-size:14px;color:#526176;margin:10px 2px}
+.table-wrap{width:100%;overflow-x:auto;border-radius:12px;border:1px solid #dce4ef;background:white}
+table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}
+th,td{width:20%;padding:12px 10px;border:1px solid #dce4ef;text-align:left;vertical-align:top;line-height:1.55;overflow-wrap:anywhere}
+th{background:#123b70;color:white;font-size:15px;position:sticky;top:0}
+td:first-child{font-weight:700;color:#123b70;background:#f8fbff}td{font-size:14px}
+.empty{text-align:center;padding:25px;color:#64748b}
+.back{display:inline-block;margin:14px 0 0;background:#123b70;color:white;text-decoration:none;padding:12px 18px;border-radius:9px}
+footer{text-align:center;color:#718096;padding:24px 10px}
+@media(max-width:600px){main{padding:0 10px}th,td{padding:10px 8px;font-size:13px}table{min-width:720px}}
+</style></head><body>
+<header><h1>📚 Word Forms</h1><p>AK SMART LEARNING HUB</p></header>
+<main>
+<input id="search" type="search" placeholder="Search English word or বাংলা অর্থ...">
+<div class="note">প্রতিটি শব্দের Verb, Noun, Adjective ও Adverb form দেওয়া হয়েছে। কোনো প্রচলিত form না থাকলে __ দেখানো হবে। টেবিলটি মোবাইলে আড়াআড়ি স্ক্রল করে দেখা যাবে।</div>
+<div id="count"></div>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Verb</th><th>Noun</th><th>Adjective</th><th>Adverb</th></tr></thead><tbody id="wordRows"></tbody></table></div>
+<a class="back" href="english.html">← Back to English Learning</a>
+</main><footer>© 2026 AK Smart Learning Hub</footer>
+<script>
+const words =[
+{
+base:"Accept", meaning:"গ্রহণ করা",
+columns:{
+v:["accept — গ্রহণ করা"],
+n:["acceptance — গ্রহণ / সম্মতি"],
+adj:["acceptable — গ্রহণযোগ্য"],
+adv:["acceptably — গ্রহণযোগ্যভাবে"]
+}
+},
+{
+base:"Act", meaning:"কাজ করা / অভিনয় করা",
+columns:{
+v:["act — কাজ করা / অভিনয় করা"],
+n:["action — কাজ / পদক্ষেপ","activity — কার্যকলাপ","actor — অভিনেতা"],
+adj:["active — সক্রিয়","actual — প্রকৃত"],
+adv:["actively — সক্রিয়ভাবে","actually — আসলে / প্রকৃতপক্ষে"]
+}
+},
+{
+base:"Admire", meaning:"প্রশংসা করা",
+columns:{
+v:["admire — প্রশংসা করা"],
+n:["admiration — প্রশংসা"],
+adj:["admirable — প্রশংসনীয়"],
+adv:["admirably — প্রশংসনীয়ভাবে"]
+}
+},
+{
+base:"Advise", meaning:"পরামর্শ দেওয়া",
+columns:{
+v:["advise — পরামর্শ দেওয়া"],
+n:["advice — পরামর্শ","adviser — পরামর্শদাতা"],
+adj:["advisable — পরামর্শযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Agree", meaning:"একমত হওয়া",
+columns:{
+v:["agree — একমত হওয়া"],
+n:["agreement — সম্মতি / চুক্তি"],
+adj:["agreeable — মনোরম / সম্মতিসূচক"],
+adv:["agreeably — মনোরমভাবে"]
+}
+},
+{
+base:"Amaze", meaning:"বিস্মিত করা",
+columns:{
+v:["amaze — বিস্মিত করা"],
+n:["amazement — বিস্ময়"],
+adj:["amazing — বিস্ময়কর","amazed — বিস্মিত"],
+adv:["amazingly — আশ্চর্যজনকভাবে"]
+}
+},
+{
+base:"Analyze", meaning:"বিশ্লেষণ করা",
+columns:{
+v:["analyze — বিশ্লেষণ করা"],
+n:["analysis — বিশ্লেষণ","analyst — বিশ্লেষক"],
+adj:["analytical — বিশ্লেষণধর্মী"],
+adv:["analytically — বিশ্লেষণাত্মকভাবে"]
+}
+},
+{
+base:"Appear", meaning:"আবির্ভূত হওয়া / মনে হওয়া",
+columns:{
+v:["appear — আবির্ভূত হওয়া"],
+n:["appearance — চেহারা / উপস্থিতি"],
+adj:["apparent — স্পষ্ট / আপাত"],
+adv:["apparently — আপাতদৃষ্টিতে"]
+}
+},
+{
+base:"Apply", meaning:"আবেদন করা / প্রয়োগ করা",
+columns:{
+v:["apply — আবেদন করা / প্রয়োগ করা"],
+n:["application — আবেদন / প্রয়োগ","applicant — আবেদনকারী"],
+adj:["applicable — প্রযোজ্য"],
+adv:["__"]
+}
+},
+{
+base:"Argue", meaning:"তর্ক করা",
+columns:{
+v:["argue — তর্ক করা"],
+n:["argument — তর্ক / যুক্তি"],
+adj:["arguable — বিতর্কযোগ্য"],
+adv:["arguably — যুক্তিসংগতভাবে বলা যায়"]
+}
+},
+{
+base:"Arrange", meaning:"সাজানো / ব্যবস্থা করা",
+columns:{
+v:["arrange — সাজানো / ব্যবস্থা করা"],
+n:["arrangement — ব্যবস্থা / বিন্যাস"],
+adj:["arranged — সাজানো / বিন্যস্ত"],
+adv:["__"]
+}
+},
+{
+base:"Attract", meaning:"আকর্ষণ করা",
+columns:{
+v:["attract — আকর্ষণ করা"],
+n:["attraction — আকর্ষণ"],
+adj:["attractive — আকর্ষণীয়"],
+adv:["attractively — আকর্ষণীয়ভাবে"]
+}
+},
+{
+base:"Beautify", meaning:"সুন্দর করা",
+columns:{
+v:["beautify — সুন্দর করা"],
+n:["beauty — সৌন্দর্য","beautification — সৌন্দর্যবর্ধন"],
+adj:["beautiful — সুন্দর"],
+adv:["beautifully — সুন্দরভাবে"]
+}
+},
+{
+base:"Believe", meaning:"বিশ্বাস করা",
+columns:{
+v:["believe — বিশ্বাস করা"],
+n:["belief — বিশ্বাস"],
+adj:["believable — বিশ্বাসযোগ্য","unbelievable — অবিশ্বাস্য"],
+adv:["believably — বিশ্বাসযোগ্যভাবে","unbelievably — অবিশ্বাস্যভাবে"]
+}
+},
+{
+base:"Benefit", meaning:"উপকৃত হওয়া",
+columns:{
+v:["benefit — উপকৃত হওয়া"],
+n:["benefit — সুবিধা / উপকার"],
+adj:["beneficial — উপকারী"],
+adv:["beneficially — উপকারীভাবে"]
+}
+},
+{
+base:"Care", meaning:"যত্ন নেওয়া",
+columns:{
+v:["care — যত্ন নেওয়া"],
+n:["care — যত্ন","carefulness — সতর্কতা"],
+adj:["careful — সতর্ক","careless — অসতর্ক","caring — যত্নশীল"],
+adv:["carefully — সতর্কভাবে","carelessly — অসতর্কভাবে"]
+}
+},
+{
+base:"Celebrate", meaning:"উদ্‌যাপন করা",
+columns:{
+v:["celebrate — উদ্‌যাপন করা"],
+n:["celebration — উদ্‌যাপন"],
+adj:["celebratory — উদ্‌যাপনমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Change", meaning:"পরিবর্তন করা",
+columns:{
+v:["change — পরিবর্তন করা"],
+n:["change — পরিবর্তন"],
+adj:["changeable — পরিবর্তনশীল","unchangeable — অপরিবর্তনীয়"],
+adv:["__"]
+}
+},
+{
+base:"Choose", meaning:"নির্বাচন করা",
+columns:{
+v:["choose — নির্বাচন করা"],
+n:["choice — পছন্দ / নির্বাচন"],
+adj:["chosen — নির্বাচিত"],
+adv:["__"]
+}
+},
+{
+base:"Communicate", meaning:"যোগাযোগ করা",
+columns:{
+v:["communicate — যোগাযোগ করা"],
+n:["communication — যোগাযোগ"],
+adj:["communicative — যোগাযোগপ্রবণ"],
+adv:["communicatively — যোগাযোগমূলকভাবে"]
+}
+},
+{
+base:"Compete", meaning:"প্রতিযোগিতা করা",
+columns:{
+v:["compete — প্রতিযোগিতা করা"],
+n:["competition — প্রতিযোগিতা","competitor — প্রতিযোগী"],
+adj:["competitive — প্রতিযোগিতামূলক"],
+adv:["competitively — প্রতিযোগিতামূলকভাবে"]
+}
+},
+{
+base:"Complete", meaning:"সম্পূর্ণ করা",
+columns:{
+v:["complete — সম্পূর্ণ করা"],
+n:["completion — সমাপ্তি"],
+adj:["complete — সম্পূর্ণ"],
+adv:["completely — সম্পূর্ণভাবে"]
+}
+},
+{
+base:"Create", meaning:"সৃষ্টি করা",
+columns:{
+v:["create — সৃষ্টি করা"],
+n:["creation — সৃষ্টি","creativity — সৃজনশীলতা","creator — স্রষ্টা"],
+adj:["creative — সৃজনশীল"],
+adv:["creatively — সৃজনশীলভাবে"]
+}
+},
+{
+base:"Decide", meaning:"সিদ্ধান্ত নেওয়া",
+columns:{
+v:["decide — সিদ্ধান্ত নেওয়া"],
+n:["decision — সিদ্ধান্ত"],
+adj:["decisive — সিদ্ধান্তমূলক / দৃঢ়প্রতিজ্ঞ"],
+adv:["decisively — দৃঢ়ভাবে / সিদ্ধান্তমূলকভাবে"]
+}
+},
+{
+base:"Depend", meaning:"নির্ভর করা",
+columns:{
+v:["depend — নির্ভর করা"],
+n:["dependence — নির্ভরশীলতা","dependency — নির্ভরতা"],
+adj:["dependent — নির্ভরশীল","dependable — নির্ভরযোগ্য"],
+adv:["dependently — নির্ভরশীলভাবে"]
+}
+},
+{
+base:"Describe", meaning:"বর্ণনা করা",
+columns:{
+v:["describe — বর্ণনা করা"],
+n:["description — বর্ণনা"],
+adj:["descriptive — বর্ণনামূলক"],
+adv:["descriptively — বর্ণনামূলকভাবে"]
+}
+},
+{
+base:"Develop", meaning:"উন্নয়ন করা",
+columns:{
+v:["develop — উন্নয়ন করা"],
+n:["development — উন্নয়ন","developer — উন্নয়নকারী"],
+adj:["developed — উন্নত","developing — উন্নয়নশীল"],
+adv:["__"]
+}
+},
+{
+base:"Educate", meaning:"শিক্ষিত করা",
+columns:{
+v:["educate — শিক্ষিত করা"],
+n:["education — শিক্ষা","educator — শিক্ষাবিদ"],
+adj:["educational — শিক্ষামূলক","educated — শিক্ষিত"],
+adv:["educationally — শিক্ষাগতভাবে"]
+}
+},
+{
+base:"Encourage", meaning:"উৎসাহিত করা",
+columns:{
+v:["encourage — উৎসাহিত করা"],
+n:["encouragement — উৎসাহ"],
+adj:["encouraging — উৎসাহব্যঞ্জক","encouraged — উৎসাহিত"],
+adv:["encouragingly — উৎসাহব্যঞ্জকভাবে"]
+}
+},
+{
+base:"Enjoy", meaning:"উপভোগ করা",
+columns:{
+v:["enjoy — উপভোগ করা"],
+n:["enjoyment — আনন্দ / উপভোগ"],
+adj:["enjoyable — উপভোগ্য"],
+adv:["enjoyably — আনন্দের সঙ্গে"]
+}
+},
+{
+base:"Establish", meaning:"প্রতিষ্ঠা করা",
+columns:{
+v:["establish — প্রতিষ্ঠা করা"],
+n:["establishment — প্রতিষ্ঠা","establisher — প্রতিষ্ঠাতা"],
+adj:["established — প্রতিষ্ঠিত"],
+adv:["__"]
+}
+},
+{
+base:"Examine", meaning:"পরীক্ষা করা",
+columns:{
+v:["examine — পরীক্ষা করা"],
+n:["examination — পরীক্ষা","examiner — পরীক্ষক"],
+adj:["examinable — পরীক্ষাযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Exist", meaning:"অস্তিত্ব থাকা",
+columns:{
+v:["exist — অস্তিত্ব থাকা"],
+n:["existence — অস্তিত্ব"],
+adj:["existing — বিদ্যমান","existent — অস্তিত্বশীল"],
+adv:["__"]
+}
+},
+{
+base:"Expand", meaning:"প্রসারিত করা",
+columns:{
+v:["expand — প্রসারিত করা"],
+n:["expansion — সম্প্রসারণ"],
+adj:["expanded — প্রসারিত","expansive — বিস্তৃত"],
+adv:["expansively — বিস্তৃতভাবে"]
+}
+},
+{
+base:"Explain", meaning:"ব্যাখ্যা করা",
+columns:{
+v:["explain — ব্যাখ্যা করা"],
+n:["explanation — ব্যাখ্যা","explainer — ব্যাখ্যাকারী"],
+adj:["explanatory — ব্যাখ্যামূলক"],
+adv:["__"]
+}
+},
+{
+base:"Fail", meaning:"ব্যর্থ হওয়া",
+columns:{
+v:["fail — ব্যর্থ হওয়া"],
+n:["failure — ব্যর্থতা"],
+adj:["failed — ব্যর্থ","failing — দুর্বল / অবনতিশীল"],
+adv:["__"]
+}
+},
+{
+base:"Familiar", meaning:"পরিচিত",
+columns:{
+v:["familiarize — পরিচিত করে তোলা"],
+n:["familiarity — পরিচিতি"],
+adj:["familiar — পরিচিত"],
+adv:["familiarly — পরিচিতভাবে"]
+}
+},
+{
+base:"Fame", meaning:"খ্যাতি",
+columns:{
+v:["__"],
+n:["fame — খ্যাতি"],
+adj:["famous — বিখ্যাত"],
+adv:["famously — বিখ্যাতভাবে"]
+}
+},
+{
+base:"Fear", meaning:"ভয়",
+columns:{
+v:["fear — ভয় পাওয়া"],
+n:["fear — ভয়","fearfulness — ভীতিপ্রবণতা"],
+adj:["fearful — ভীত","fearless — নির্ভীক"],
+adv:["fearfully — ভীতভাবে","fearlessly — নির্ভীকভাবে"]
+}
+},
+{
+base:"Force", meaning:"বল / জোর",
+columns:{
+v:["force — বাধ্য করা"],
+n:["force — বল / শক্তি","forcefulness — দৃঢ়তা"],
+adj:["forceful — জোরালো","forced — জোরপূর্বক"],
+adv:["forcefully — জোরালোভাবে"]
+}
+},
+{
+base:"Forget", meaning:"ভুলে যাওয়া",
+columns:{
+v:["forget — ভুলে যাওয়া"],
+n:["forgetfulness — ভুলে যাওয়ার প্রবণতা"],
+adj:["forgettable — সহজে ভুলে যাওয়ার মতো","forgetful — বিস্মরণপ্রবণ"],
+adv:["forgetfully — ভুলে যাওয়ার কারণে"]
+}
+},
+{
+base:"Free", meaning:"মুক্ত / স্বাধীন",
+columns:{
+v:["free — মুক্ত করা"],
+n:["freedom — স্বাধীনতা"],
+adj:["free — মুক্ত","freedom-loving — স্বাধীনতাপ্রিয়"],
+adv:["freely — স্বাধীনভাবে"]
+}
+},
+{
+base:"Friend", meaning:"বন্ধু",
+columns:{
+v:["befriend — বন্ধুত্ব করা"],
+n:["friend — বন্ধু","friendship — বন্ধুত্ব"],
+adj:["friendly — বন্ধুত্বপূর্ণ","friendless — বন্ধুহীন"],
+adv:["friendlily — বন্ধুত্বপূর্ণভাবে"]
+}
+},
+{
+base:"Grow", meaning:"বেড়ে ওঠা / বৃদ্ধি পাওয়া",
+columns:{
+v:["grow — বেড়ে ওঠা"],
+n:["growth — বৃদ্ধি"],
+adj:["growing — ক্রমবর্ধমান","grown — পরিণত / বেড়ে ওঠা"],
+adv:["__"]
+}
+},
+{
+base:"Help", meaning:"সাহায্য করা",
+columns:{
+v:["help — সাহায্য করা"],
+n:["help — সাহায্য","helper — সাহায্যকারী","helpfulness — উপকারিতা"],
+adj:["helpful — সহায়ক","helpless — অসহায়"],
+adv:["helpfully — সহায়কভাবে","helplessly — অসহায়ভাবে"]
+}
+},
+{
+base:"Hope", meaning:"আশা করা",
+columns:{
+v:["hope — আশা করা"],
+n:["hope — আশা","hopefulness — আশাবাদ"],
+adj:["hopeful — আশাবাদী","hopeless — আশাহীন"],
+adv:["hopefully — আশাবাদীভাবে","hopelessly — নিরাশভাবে"]
+}
+},
+{
+base:"Imagine", meaning:"কল্পনা করা",
+columns:{
+v:["imagine — কল্পনা করা"],
+n:["imagination — কল্পনাশক্তি","imaginer — কল্পনাকারী"],
+adj:["imaginative — কল্পনাপ্রবণ","imaginary — কাল্পনিক"],
+adv:["imaginatively — কল্পনাপ্রবণভাবে"]
+}
+},
+{
+base:"Improve", meaning:"উন্নতি করা",
+columns:{
+v:["improve — উন্নতি করা"],
+n:["improvement — উন্নতি"],
+adj:["improved — উন্নত","improvable — উন্নতিযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Inform", meaning:"জানানো",
+columns:{
+v:["inform — জানানো"],
+n:["information — তথ্য","informant — তথ্যদাতা"],
+adj:["informative — তথ্যবহুল","informed — অবগত"],
+adv:["informatively — তথ্যবহুলভাবে"]
+}
+},
+{
+base:"Inspire", meaning:"অনুপ্রাণিত করা",
+columns:{
+v:["inspire — অনুপ্রাণিত করা"],
+n:["inspiration — অনুপ্রেরণা","inspirer — অনুপ্রেরণাদাতা"],
+adj:["inspiring — অনুপ্রেরণাদায়ক","inspired — অনুপ্রাণিত"],
+adv:["inspiringly — অনুপ্রেরণাদায়কভাবে"]
+}
+},
+{
+base:"Intend", meaning:"ইচ্ছা করা / অভিপ্রায় করা",
+columns:{
+v:["intend — ইচ্ছা করা"],
+n:["intention — অভিপ্রায়","intent — উদ্দেশ্য"],
+adj:["intentional — ইচ্ছাকৃত","intended — অভিপ্রেত"],
+adv:["intentionally — ইচ্ছাকৃতভাবে"]
+}
+},
+{
+base:"Interest", meaning:"আগ্রহ",
+columns:{
+v:["interest — আগ্রহী করা"],
+n:["interest — আগ্রহ","interestedness — আগ্রহী হওয়ার অবস্থা"],
+adj:["interesting — আকর্ষণীয়","interested — আগ্রহী"],
+adv:["interestingly — মজার বিষয় হলো"]
+}
+},
+{
+base:"Introduce", meaning:"পরিচয় করিয়ে দেওয়া",
+columns:{
+v:["introduce — পরিচয় করিয়ে দেওয়া"],
+n:["introduction — ভূমিকা / পরিচয়","introducer — পরিচয় করিয়ে দেওয়া ব্যক্তি"],
+adj:["introductory — প্রাথমিক / পরিচিতিমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Invite", meaning:"আমন্ত্রণ জানানো",
+columns:{
+v:["invite — আমন্ত্রণ জানানো"],
+n:["invitation — আমন্ত্রণ","invitee — আমন্ত্রিত ব্যক্তি"],
+adj:["inviting — আকর্ষণীয় / আমন্ত্রণমূলক"],
+adv:["invitingly — আকর্ষণীয়ভাবে"]
+}
+},
+{
+base:"Know", meaning:"জানা",
+columns:{
+v:["know — জানা"],
+n:["knowledge — জ্ঞান","knower — জ্ঞাতা"],
+adj:["knowledgeable — জ্ঞানসম্পন্ন","known — পরিচিত"],
+adv:["knowingly — জেনেশুনে"]
+}
+},
+{
+base:"Lead", meaning:"নেতৃত্ব দেওয়া",
+columns:{
+v:["lead — নেতৃত্ব দেওয়া"],
+n:["leader — নেতা","leadership — নেতৃত্ব"],
+adj:["leading — প্রধান / অগ্রণী","leaderless — নেতৃত্বহীন"],
+adv:["__"]
+}
+},
+{
+base:"Learn", meaning:"শেখা",
+columns:{
+v:["learn — শেখা"],
+n:["learning — শেখা / শিক্ষণ","learner — শিক্ষার্থী"],
+adj:["learned — পণ্ডিত / জ্ঞানী","learnable — শেখার উপযোগী"],
+adv:["learnedly — পাণ্ডিত্যপূর্ণভাবে"]
+}
+},
+{
+base:"Like", meaning:"পছন্দ করা",
+columns:{
+v:["like — পছন্দ করা"],
+n:["liking — পছন্দ","likelihood — সম্ভাবনা"],
+adj:["likeable — পছন্দনীয়","likely — সম্ভাব্য"],
+adv:["likely — সম্ভবত"]
+}
+},
+{
+base:"Love", meaning:"ভালোবাসা",
+columns:{
+v:["love — ভালোবাসা"],
+n:["love — ভালোবাসা","lover — প্রেমিক / ভালোবাসার মানুষ"],
+adj:["lovely — সুন্দর / মনোরম","loving — স্নেহশীল","loveless — ভালোবাসাহীন"],
+adv:["lovingly — স্নেহভরে"]
+}
+},
+{
+base:"Manage", meaning:"পরিচালনা করা",
+columns:{
+v:["manage — পরিচালনা করা"],
+n:["management — ব্যবস্থাপনা","manager — ব্যবস্থাপক"],
+adj:["manageable — সামলানো যায় এমন","managerial — ব্যবস্থাপনাসংক্রান্ত"],
+adv:["__"]
+}
+},
+{
+base:"Meaning", meaning:"অর্থ",
+columns:{
+v:["mean — অর্থ বোঝানো"],
+n:["meaning — অর্থ","meaningfulness — অর্থবহতা"],
+adj:["meaningful — অর্থবহ","meaningless — অর্থহীন"],
+adv:["meaningfully — অর্থবহভাবে","meaninglessly — অর্থহীনভাবে"]
+}
+},
+{
+base:"Move", meaning:"সরানো / নড়াচড়া করা",
+columns:{
+v:["move — সরানো / নড়াচড়া করা"],
+n:["movement — চলাচল / আন্দোলন","mover — স্থানান্তরকারী"],
+adj:["movable — সরানো যায় এমন","moving — আবেগপূর্ণ"],
+adv:["movingly — আবেগপূর্ণভাবে"]
+}
+},
+{
+base:"Nature", meaning:"প্রকৃতি",
+columns:{
+v:["__"],
+n:["nature — প্রকৃতি","naturalness — স্বাভাবিকতা"],
+adj:["natural — প্রাকৃতিক / স্বাভাবিক","unnatural — অস্বাভাবিক"],
+adv:["naturally — স্বাভাবিকভাবে","unnaturally — অস্বাভাবিকভাবে"]
+}
+},
+{
+base:"Need", meaning:"প্রয়োজন",
+columns:{
+v:["need — প্রয়োজন হওয়া"],
+n:["need — প্রয়োজন","neediness — অভাবগ্রস্ততা"],
+adj:["needed — প্রয়োজনীয়","needy — অভাবগ্রস্ত"],
+adv:["needlessly — অপ্রয়োজনে"]
+}
+},
+{
+base:"Notice", meaning:"লক্ষ্য করা / বিজ্ঞপ্তি",
+columns:{
+v:["notice — লক্ষ্য করা"],
+n:["notice — বিজ্ঞপ্তি / লক্ষ্য","noticing — লক্ষ্য করা"],
+adj:["noticeable — লক্ষণীয়","noticed — লক্ষ্য করা হয়েছে এমন"],
+adv:["noticeably — লক্ষণীয়ভাবে"]
+}
+},
+{
+base:"Obey", meaning:"আনুগত্য করা",
+columns:{
+v:["obey — মেনে চলা"],
+n:["obedience — আনুগত্য","obedience — বাধ্যতা"],
+adj:["obedient — বাধ্য / অনুগত","disobedient — অবাধ্য"],
+adv:["obediently — বাধ্যভাবে","disobediently — অবাধ্যভাবে"]
+}
+},
+{
+base:"Observe", meaning:"পর্যবেক্ষণ করা",
+columns:{
+v:["observe — পর্যবেক্ষণ করা"],
+n:["observation — পর্যবেক্ষণ","observer — পর্যবেক্ষক"],
+adj:["observant — পর্যবেক্ষণশীল","observable — পর্যবেক্ষণযোগ্য"],
+adv:["observantly — পর্যবেক্ষণশীলভাবে"]
+}
+},
+{
+base:"Occur", meaning:"ঘটা",
+columns:{
+v:["occur — ঘটা"],
+n:["occurrence — ঘটনা / সংঘটন"],
+adj:["occurrent — বর্তমানে ঘটছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Perform", meaning:"সম্পাদন করা / পরিবেশন করা",
+columns:{
+v:["perform — সম্পাদন করা"],
+n:["performance — কর্মদক্ষতা / পরিবেশনা","performer — পরিবেশক"],
+adj:["performative — কর্মসম্পাদনমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Permit", meaning:"অনুমতি দেওয়া",
+columns:{
+v:["permit — অনুমতি দেওয়া"],
+n:["permission — অনুমতি","permit — অনুমতিপত্র"],
+adj:["permissible — অনুমোদনযোগ্য","permissive — উদার / অনুমতিদানকারী"],
+adv:["permissibly — অনুমোদনযোগ্যভাবে"]
+}
+},
+{
+base:"Please", meaning:"সন্তুষ্ট করা",
+columns:{
+v:["please — সন্তুষ্ট করা"],
+n:["pleasure — আনন্দ","pleaser — সন্তুষ্টকারী"],
+adj:["pleasant — আনন্দদায়ক","pleased — সন্তুষ্ট","pleasing — মনোরম"],
+adv:["pleasantly — আনন্দদায়কভাবে"]
+}
+},
+{
+base:"Possible", meaning:"সম্ভব",
+columns:{
+v:["__"],
+n:["possibility — সম্ভাবনা"],
+adj:["possible — সম্ভব","impossible — অসম্ভব"],
+adv:["possibly — সম্ভবত","impossibly — অসম্ভবভাবে"]
+}
+},
+{
+base:"Power", meaning:"ক্ষমতা / শক্তি",
+columns:{
+v:["empower — ক্ষমতায়ন করা"],
+n:["power — ক্ষমতা","powerfulness — শক্তিমত্তা"],
+adj:["powerful — শক্তিশালী","powerless — ক্ষমতাহীন"],
+adv:["powerfully — শক্তিশালীভাবে"]
+}
+},
+{
+base:"Prefer", meaning:"অধিক পছন্দ করা",
+columns:{
+v:["prefer — অধিক পছন্দ করা"],
+n:["preference — অগ্রাধিকার / পছন্দ"],
+adj:["preferable — অধিক পছন্দনীয়","preferred — পছন্দের"],
+adv:["preferably — সম্ভব হলে / অগ্রাধিকার দিয়ে"]
+}
+},
+{
+base:"Prepare", meaning:"প্রস্তুত করা",
+columns:{
+v:["prepare — প্রস্তুত করা"],
+n:["preparation — প্রস্তুতি","preparedness — প্রস্তুত অবস্থা"],
+adj:["prepared — প্রস্তুত","preparatory — প্রস্তুতিমূলক"],
+adv:["preparedly — প্রস্তুতভাবে"]
+}
+},
+{
+base:"Present", meaning:"উপস্থাপন করা / বর্তমান",
+columns:{
+v:["present — উপস্থাপন করা"],
+n:["presentation — উপস্থাপনা","presenter — উপস্থাপক"],
+adj:["present — বর্তমান","presentable — উপস্থাপনযোগ্য"],
+adv:["presently — শিগগিরই / বর্তমানে"]
+}
+},
+{
+base:"Prevent", meaning:"প্রতিরোধ করা",
+columns:{
+v:["prevent — প্রতিরোধ করা"],
+n:["prevention — প্রতিরোধ","preventer — প্রতিরোধকারী"],
+adj:["preventive — প্রতিরোধমূলক","preventable — প্রতিরোধযোগ্য"],
+adv:["preventively — প্রতিরোধমূলকভাবে"]
+}
+},
+{
+base:"Produce", meaning:"উৎপাদন করা",
+columns:{
+v:["produce — উৎপাদন করা"],
+n:["production — উৎপাদন","producer — উৎপাদক","product — পণ্য"],
+adj:["productive — উৎপাদনশীল","produced — উৎপাদিত"],
+adv:["productively — উৎপাদনশীলভাবে"]
+}
+},
+{
+base:"Protect", meaning:"রক্ষা করা",
+columns:{
+v:["protect — রক্ষা করা"],
+n:["protection — সুরক্ষা","protector — রক্ষক"],
+adj:["protective — সুরক্ষামূলক","protected — সুরক্ষিত","protectable — রক্ষাযোগ্য"],
+adv:["protectively — সুরক্ষামূলকভাবে"]
+}
+},
+{
+base:"Proud", meaning:"গর্বিত",
+columns:{
+v:["__"],
+n:["pride — গর্ব"],
+adj:["proud — গর্বিত"],
+adv:["proudly — গর্বের সঙ্গে"]
+}
+},
+{
+base:"Provide", meaning:"সরবরাহ করা",
+columns:{
+v:["provide — সরবরাহ করা"],
+n:["provision — সরবরাহ / ব্যবস্থা","provider — সরবরাহকারী"],
+adj:["provided — সরবরাহকৃত","provident — দূরদর্শী"],
+adv:["providently — দূরদর্শিতার সঙ্গে"]
+}
+},
+{
+base:"Quick", meaning:"দ্রুত",
+columns:{
+v:["quicken — দ্রুত করা"],
+n:["quickness — দ্রুততা"],
+adj:["quick — দ্রুত"],
+adv:["quickly — দ্রুত"]
+}
+},
+{
+base:"Real", meaning:"বাস্তব",
+columns:{
+v:["realize — উপলব্ধি করা / বাস্তবায়ন করা"],
+n:["reality — বাস্তবতা","realism — বাস্তববাদ"],
+adj:["real — বাস্তব","realistic — বাস্তবসম্মত"],
+adv:["really — সত্যিই","realistically — বাস্তবসম্মতভাবে"]
+}
+},
+{
+base:"Reason", meaning:"কারণ / যুক্তি",
+columns:{
+v:["reason — যুক্তি দেখানো"],
+n:["reason — কারণ / যুক্তি","reasoning — যুক্তি-প্রক্রিয়া"],
+adj:["reasonable — যুক্তিসংগত","reasoned — যুক্তিনির্ভর"],
+adv:["reasonably — যুক্তিসংগতভাবে"]
+}
+},
+{
+base:"Recognize", meaning:"চিনতে পারা / স্বীকৃতি দেওয়া",
+columns:{
+v:["recognize — চিনতে পারা"],
+n:["recognition — স্বীকৃতি / শনাক্তকরণ"],
+adj:["recognizable — চেনা যায় এমন","recognized — স্বীকৃত"],
+adv:["recognizably — চেনা যায় এমনভাবে"]
+}
+},
+{
+base:"Recommend", meaning:"সুপারিশ করা",
+columns:{
+v:["recommend — সুপারিশ করা"],
+n:["recommendation — সুপারিশ","recommender — সুপারিশকারী"],
+adj:["recommendable — সুপারিশযোগ্য","recommended — সুপারিশকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Reduce", meaning:"কমানো",
+columns:{
+v:["reduce — কমানো"],
+n:["reduction — হ্রাস","reducer — হ্রাসকারী"],
+adj:["reduced — হ্রাসকৃত","reducible — হ্রাসযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Refer", meaning:"উল্লেখ করা / নির্দেশ করা",
+columns:{
+v:["refer — উল্লেখ করা"],
+n:["reference — উল্লেখ / সূত্র","referral — সুপারিশ / পাঠানো"],
+adj:["referable — উল্লেখযোগ্য / সম্পর্কিত"],
+adv:["__"]
+}
+},
+{
+base:"Relate", meaning:"সম্পর্কিত হওয়া",
+columns:{
+v:["relate — সম্পর্কিত হওয়া"],
+n:["relation — সম্পর্ক","relationship — সম্পর্ক","relative — আত্মীয়"],
+adj:["related — সম্পর্কিত","relational — সম্পর্কমূলক"],
+adv:["relatively — তুলনামূলকভাবে"]
+}
+},
+{
+base:"Remember", meaning:"মনে রাখা",
+columns:{
+v:["remember — মনে রাখা"],
+n:["remembrance — স্মরণ","rememberer — স্মরণকারী"],
+adj:["remembered — স্মরণীয়","memorable — স্মরণীয়"],
+adv:["memorably — স্মরণীয়ভাবে"]
+}
+},
+{
+base:"Respond", meaning:"সাড়া দেওয়া",
+columns:{
+v:["respond — সাড়া দেওয়া"],
+n:["response — প্রতিক্রিয়া / উত্তর","respondent — উত্তরদাতা"],
+adj:["responsive — সাড়াদানকারী","unresponsive — সাড়াহীন"],
+adv:["responsively — সাড়াদানমূলকভাবে"]
+}
+},
+{
+base:"Responsibility", meaning:"দায়িত্ব",
+columns:{
+v:["__"],
+n:["responsibility — দায়িত্ব"],
+adj:["responsible — দায়িত্বশীল","irresponsible — দায়িত্বজ্ঞানহীন"],
+adv:["responsibly — দায়িত্বশীলভাবে","irresponsibly — দায়িত্বজ্ঞানহীনভাবে"]
+}
+},
+{
+base:"Satisfy", meaning:"সন্তুষ্ট করা",
+columns:{
+v:["satisfy — সন্তুষ্ট করা"],
+n:["satisfaction — সন্তুষ্টি","satisfier — সন্তুষ্টকারী"],
+adj:["satisfactory — সন্তোষজনক","satisfied — সন্তুষ্ট","satisfying — তৃপ্তিদায়ক"],
+adv:["satisfactorily — সন্তোষজনকভাবে"]
+}
+},
+{
+base:"Secure", meaning:"নিরাপদ করা",
+columns:{
+v:["secure — নিরাপদ করা / নিশ্চিত করা"],
+n:["security — নিরাপত্তা","secureness — নিরাপদ অবস্থা"],
+adj:["secure — নিরাপদ","insecure — অনিরাপদ"],
+adv:["securely — নিরাপদে","insecurely — অনিরাপদভাবে"]
+}
+},
+{
+base:"Select", meaning:"নির্বাচন করা",
+columns:{
+v:["select — নির্বাচন করা"],
+n:["selection — নির্বাচন","selector — নির্বাচক"],
+adj:["select — নির্বাচিত / বাছাইকৃত","selective — বাছাইপ্রবণ"],
+adv:["selectively — বেছে বেছে"]
+}
+},
+{
+base:"Sign", meaning:"স্বাক্ষর করা / চিহ্ন",
+columns:{
+v:["sign — স্বাক্ষর করা"],
+n:["sign — চিহ্ন / স্বাক্ষর","signature — স্বাক্ষর","signer — স্বাক্ষরকারী"],
+adj:["significant — গুরুত্বপূর্ণ","signed — স্বাক্ষরিত"],
+adv:["significantly — উল্লেখযোগ্যভাবে"]
+}
+},
+{
+base:"Similar", meaning:"একই রকম",
+columns:{
+v:["__"],
+n:["similarity — সাদৃশ্য"],
+adj:["similar — একই রকম","dissimilar — ভিন্ন"],
+adv:["similarly — একইভাবে"]
+}
+},
+{
+base:"Succeed", meaning:"সফল হওয়া",
+columns:{
+v:["succeed — সফল হওয়া"],
+n:["success — সাফল্য","successor — উত্তরসূরি"],
+adj:["successful — সফল","successive — ধারাবাহিক"],
+adv:["successfully — সফলভাবে","successively — ধারাবাহিকভাবে"]
+}
+},
+{
+base:"Suggest", meaning:"পরামর্শ / প্রস্তাব করা",
+columns:{
+v:["suggest — প্রস্তাব করা"],
+n:["suggestion — পরামর্শ / প্রস্তাব"],
+adj:["suggestive — ইঙ্গিতপূর্ণ","suggested — প্রস্তাবিত"],
+adv:["suggestively — ইঙ্গিতপূর্ণভাবে"]
+}
+},
+{
+base:"Support", meaning:"সমর্থন করা",
+columns:{
+v:["support — সমর্থন করা"],
+n:["support — সমর্থন","supporter — সমর্থক","supportiveness — সহায়ক মনোভাব"],
+adj:["supportive — সহায়ক","supported — সমর্থিত"],
+adv:["supportively — সহায়কভাবে"]
+}
+},
+{
+base:"Teach", meaning:"শেখানো",
+columns:{
+v:["teach — শেখানো"],
+n:["teaching — শিক্ষাদান","teacher — শিক্ষক"],
+adj:["teachable — শেখানো যায় এমন","teaching — শিক্ষামূলক"],
+adv:["__"]
+}
+},
+{
+base:"Thank", meaning:"ধন্যবাদ জানানো",
+columns:{
+v:["thank — ধন্যবাদ জানানো"],
+n:["thanks — ধন্যবাদ","thankfulness — কৃতজ্ঞতা"],
+adj:["thankful — কৃতজ্ঞ","thankless — অকৃতজ্ঞ"],
+adv:["thankfully — সৌভাগ্যক্রমে / কৃতজ্ঞতার সঙ্গে","thanklessly — অকৃতজ্ঞভাবে"]
+}
+},
+{
+base:"Think", meaning:"চিন্তা করা",
+columns:{
+v:["think — চিন্তা করা"],
+n:["thought — চিন্তা","thinker — চিন্তাবিদ"],
+adj:["thoughtful — চিন্তাশীল","thoughtless — অবিবেচক"],
+adv:["thoughtfully — চিন্তাশীলভাবে","thoughtlessly — অবিবেচকের মতো"]
+}
+},
+{
+base:"Use", meaning:"ব্যবহার করা",
+columns:{
+v:["use — ব্যবহার করা"],
+n:["use — ব্যবহার","user — ব্যবহারকারী","usage — ব্যবহারবিধি"],
+adj:["useful — উপকারী","useless — অকেজো","usable — ব্যবহারযোগ্য"],
+adv:["usefully — উপকারীভাবে","uselessly — নিষ্ফলভাবে"]
+}
+},
+{
+base:"Value", meaning:"মূল্য / মূল্যায়ন করা",
+columns:{
+v:["value — মূল্যায়ন করা"],
+n:["value — মূল্য","valuation — মূল্যায়ন"],
+adj:["valuable — মূল্যবান","valueless — মূল্যহীন"],
+adv:["valuably — মূল্যবানভাবে"]
+}
+},
+{
+base:"Vary", meaning:"ভিন্ন হওয়া / পরিবর্তিত হওয়া",
+columns:{
+v:["vary — ভিন্ন হওয়া"],
+n:["variation — ভিন্নতা / পরিবর্তন","variety — বৈচিত্র্য"],
+adj:["various — বিভিন্ন","variable — পরিবর্তনশীল","varied — বিচিত্র"],
+adv:["variously — বিভিন্নভাবে"]
+}
+},
+{
+base:"Visit", meaning:"পরিদর্শন করা / দেখা করতে যাওয়া",
+columns:{
+v:["visit — পরিদর্শন করা"],
+n:["visit — সাক্ষাৎ / পরিদর্শন","visitor — দর্শনার্থী"],
+adj:["visiting — অতিথি / পরিদর্শনকারী"],
+adv:["__"]
+}
+},
+{
+base:"Wise", meaning:"জ্ঞানী / বিচক্ষণ",
+columns:{
+v:["__"],
+n:["wisdom — প্রজ্ঞা"],
+adj:["wise — জ্ঞানী","unwise — অবিবেচক"],
+adv:["wisely — বিচক্ষণতার সঙ্গে","unwisely — অবিবেচকের মতো"]
+}
+},
+{
+base:"Wonder", meaning:"বিস্মিত হওয়া / বিস্ময়",
+columns:{
+v:["wonder — বিস্মিত হওয়া / জানতে চাওয়া"],
+n:["wonder — বিস্ময়","wonderment — বিস্ময়"],
+adj:["wonderful — চমৎকার","wondering — কৌতূহলী"],
+adv:["wonderfully — চমৎকারভাবে"]
+}
+},
+{
+base:"Work", meaning:"কাজ করা",
+columns:{
+v:["work — কাজ করা"],
+n:["work — কাজ","worker — কর্মী","workplace — কর্মস্থল"],
+adj:["working — কর্মরত","workable — কার্যকর / বাস্তবায়নযোগ্য"],
+adv:["workably — কার্যকরভাবে"]
+}
+},
+{
+base:"Worry", meaning:"দুশ্চিন্তা করা",
+columns:{
+v:["worry — দুশ্চিন্তা করা"],
+n:["worry — দুশ্চিন্তা","worrywart — অতিরিক্ত দুশ্চিন্তাকারী"],
+adj:["worried — চিন্তিত","worrying — উদ্বেগজনক"],
+adv:["worriedly — উদ্বিগ্নভাবে"]
+}
+},
+{
+base:"Write", meaning:"লেখা",
+columns:{
+v:["write — লেখা"],
+n:["writing — লেখা / রচনা","writer — লেখক"],
+adj:["written — লিখিত","writable — লেখার উপযোগী"],
+adv:["__"]
+}
+},
+{
+base:"Able", meaning:"সক্ষম",
+columns:{
+v:["enable — সক্ষম করা"],
+n:["ability — সক্ষমতা","inability — অক্ষমতা"],
+adj:["able — সক্ষম","unable — অক্ষম"],
+adv:["ably — দক্ষতার সঙ্গে"]
+}
+},
+{
+base:"Absent", meaning:"অনুপস্থিত",
+columns:{
+v:["absent oneself — নিজেকে অনুপস্থিত রাখা"],
+n:["absence — অনুপস্থিতি"],
+adj:["absent — অনুপস্থিত"],
+adv:["absently — অমনোযোগীভাবে"]
+}
+},
+{
+base:"Abuse", meaning:"অপব্যবহার / নির্যাতন",
+columns:{
+v:["abuse — অপব্যবহার করা / নির্যাতন করা"],
+n:["abuse — অপব্যবহার / নির্যাতন","abuser — নির্যাতনকারী"],
+adj:["abusive — অপমানজনক / নির্যাতনমূলক"],
+adv:["abusively — অপমানজনকভাবে"]
+}
+},
+{
+base:"Access", meaning:"প্রবেশাধিকার",
+columns:{
+v:["access — প্রবেশ করা / ব্যবহার করার সুযোগ পাওয়া"],
+n:["access — প্রবেশাধিকার","accessibility — সহজে প্রবেশের সুবিধা"],
+adj:["accessible — সহজে ব্যবহারযোগ্য / প্রবেশযোগ্য","inaccessible — অপ্রবেশযোগ্য"],
+adv:["accessibly — সহজে প্রবেশযোগ্যভাবে"]
+}
+},
+{
+base:"Accident", meaning:"দুর্ঘটনা",
+columns:{
+v:["__"],
+n:["accident — দুর্ঘটনা","accidentalness — আকস্মিকতা"],
+adj:["accidental — আকস্মিক / অনিচ্ছাকৃত"],
+adv:["accidentally — দুর্ঘটনাবশত"]
+}
+},
+{
+base:"Account", meaning:"হিসাব / বিবরণ",
+columns:{
+v:["account — বিবরণ দেওয়া / হিসাব করা"],
+n:["account — হিসাব / বিবরণ","accountant — হিসাবরক্ষক"],
+adj:["accountable — জবাবদিহিমূলক"],
+adv:["accountably — জবাবদিহির সঙ্গে"]
+}
+},
+{
+base:"Adapt", meaning:"মানিয়ে নেওয়া",
+columns:{
+v:["adapt — মানিয়ে নেওয়া"],
+n:["adaptation — অভিযোজন","adaptability — মানিয়ে নেওয়ার ক্ষমতা"],
+adj:["adaptable — মানিয়ে নিতে সক্ষম","adaptive — অভিযোজনমূলক"],
+adv:["adaptably — মানিয়ে নেওয়ার মতো করে"]
+}
+},
+{
+base:"Add", meaning:"যোগ করা",
+columns:{
+v:["add — যোগ করা"],
+n:["addition — সংযোজন","additive — সংযোজক পদার্থ"],
+adj:["additional — অতিরিক্ত","additive — সংযোজনমূলক"],
+adv:["additionally — অতিরিক্তভাবে"]
+}
+},
+{
+base:"Admit", meaning:"স্বীকার করা / ভর্তি করা",
+columns:{
+v:["admit — স্বীকার করা / ভর্তি করা"],
+n:["admission — স্বীকারোক্তি / ভর্তি","admittance — প্রবেশের অনুমতি"],
+adj:["admissible — গ্রহণযোগ্য / অনুমোদিত"],
+adv:["admittedly — স্বীকার করতেই হয়"]
+}
+},
+{
+base:"Adopt", meaning:"গ্রহণ করা / দত্তক নেওয়া",
+columns:{
+v:["adopt — গ্রহণ করা / দত্তক নেওয়া"],
+n:["adoption — গ্রহণ / দত্তক গ্রহণ","adopter — গ্রহণকারী"],
+adj:["adoptive — দত্তকসংক্রান্ত","adopted — দত্তক নেওয়া"],
+adv:["__"]
+}
+},
+{
+base:"Advance", meaning:"অগ্রগতি / এগিয়ে যাওয়া",
+columns:{
+v:["advance — এগিয়ে যাওয়া / অগ্রসর করা"],
+n:["advance — অগ্রগতি","advancement — উন্নতি"],
+adj:["advanced — উন্নত / অগ্রসর"],
+adv:["in advance — আগে থেকে"]
+}
+},
+{
+base:"Advantage", meaning:"সুবিধা",
+columns:{
+v:["__"],
+n:["advantage — সুবিধা","disadvantage — অসুবিধা"],
+adj:["advantageous — সুবিধাজনক","disadvantageous — অসুবিধাজনক"],
+adv:["advantageously — সুবিধাজনকভাবে"]
+}
+},
+{
+base:"Adventure", meaning:"দুঃসাহসিক অভিযান",
+columns:{
+v:["adventure — দুঃসাহসিক কাজে অংশ নেওয়া"],
+n:["adventure — অভিযান","adventurer — অভিযাত্রী"],
+adj:["adventurous — দুঃসাহসিক"],
+adv:["adventurously — দুঃসাহসিকভাবে"]
+}
+},
+{
+base:"Advertise", meaning:"বিজ্ঞাপন দেওয়া",
+columns:{
+v:["advertise — বিজ্ঞাপন দেওয়া"],
+n:["advertisement — বিজ্ঞাপন","advertiser — বিজ্ঞাপনদাতা","advertising — বিজ্ঞাপন কার্যক্রম"],
+adj:["advertising — বিজ্ঞাপনসংক্রান্ত"],
+adv:["__"]
+}
+},
+{
+base:"Affect", meaning:"প্রভাবিত করা",
+columns:{
+v:["affect — প্রভাবিত করা"],
+n:["effect — প্রভাব","affection — স্নেহ"],
+adj:["affective — আবেগসংক্রান্ত","affected — প্রভাবিত"],
+adv:["affectively — আবেগগতভাবে"]
+}
+},
+{
+base:"Afford", meaning:"সামর্থ্য থাকা",
+columns:{
+v:["afford — সামর্থ্য থাকা"],
+n:["affordability — ক্রয়ক্ষমতা"],
+adj:["affordable — সাশ্রয়ী"],
+adv:["affordably — সাশ্রয়ীভাবে"]
+}
+},
+{
+base:"Aim", meaning:"লক্ষ্য",
+columns:{
+v:["aim — লক্ষ্য স্থির করা"],
+n:["aim — লক্ষ্য","aimlessness — লক্ষ্যহীনতা"],
+adj:["aimless — লক্ষ্যহীন","aimful — লক্ষ্যনির্ভর"],
+adv:["aimlessly — লক্ষ্যহীনভাবে"]
+}
+},
+{
+base:"Alarm", meaning:"সতর্কসংকেত / আতঙ্ক",
+columns:{
+v:["alarm — আতঙ্কিত করা / সতর্ক করা"],
+n:["alarm — সতর্কসংকেত / আতঙ্ক","alarmist — আতঙ্ক সৃষ্টিকারী ব্যক্তি"],
+adj:["alarming — উদ্বেগজনক","alarmed — আতঙ্কিত"],
+adv:["alarmingly — উদ্বেগজনকভাবে"]
+}
+},
+{
+base:"Allow", meaning:"অনুমতি দেওয়া",
+columns:{
+v:["allow — অনুমতি দেওয়া"],
+n:["allowance — ভাতা / অনুমোদিত পরিমাণ"],
+adj:["allowable — অনুমোদনযোগ্য","allowed — অনুমোদিত"],
+adv:["allowably — অনুমোদনযোগ্যভাবে"]
+}
+},
+{
+base:"Ambition", meaning:"উচ্চাকাঙ্ক্ষা",
+columns:{
+v:["__"],
+n:["ambition — উচ্চাকাঙ্ক্ষা","ambitiousness — উচ্চাকাঙ্ক্ষী মনোভাব"],
+adj:["ambitious — উচ্চাকাঙ্ক্ষী"],
+adv:["ambitiously — উচ্চাকাঙ্ক্ষার সঙ্গে"]
+}
+},
+{
+base:"Announce", meaning:"ঘোষণা করা",
+columns:{
+v:["announce — ঘোষণা করা"],
+n:["announcement — ঘোষণা","announcer — ঘোষক"],
+adj:["announced — ঘোষিত"],
+adv:["__"]
+}
+},
+{
+base:"Annoy", meaning:"বিরক্ত করা",
+columns:{
+v:["annoy — বিরক্ত করা"],
+n:["annoyance — বিরক্তি"],
+adj:["annoying — বিরক্তিকর","annoyed — বিরক্ত"],
+adv:["annoyingly — বিরক্তিকরভাবে"]
+}
+},
+{
+base:"Answer", meaning:"উত্তর",
+columns:{
+v:["answer — উত্তর দেওয়া"],
+n:["answer — উত্তর","answerer — উত্তরদাতা"],
+adj:["answerable — জবাবদিহিযোগ্য"],
+adv:["answerably — জবাব দেওয়ার মতোভাবে"]
+}
+},
+{
+base:"Apologize", meaning:"ক্ষমা চাওয়া",
+columns:{
+v:["apologize — ক্ষমা চাওয়া"],
+n:["apology — ক্ষমা প্রার্থনা","apologist — সমর্থনকারী / পক্ষসমর্থক"],
+adj:["apologetic — ক্ষমাপ্রার্থনামূলক"],
+adv:["apologetically — ক্ষমাপ্রার্থনার ভঙ্গিতে"]
+}
+},
+{
+base:"Appreciate", meaning:"প্রশংসা করা / উপলব্ধি করা",
+columns:{
+v:["appreciate — প্রশংসা করা / উপলব্ধি করা"],
+n:["appreciation — প্রশংসা / উপলব্ধি"],
+adj:["appreciative — কৃতজ্ঞ / প্রশংসাপ্রবণ"],
+adv:["appreciatively — কৃতজ্ঞতার সঙ্গে"]
+}
+},
+{
+base:"Approach", meaning:"কাছে আসা / পদ্ধতি",
+columns:{
+v:["approach — কাছে আসা / এগিয়ে যাওয়া"],
+n:["approach — পদ্ধতি / দৃষ্টিভঙ্গি"],
+adj:["approachable — সহজে যোগাযোগ করা যায় এমন"],
+adv:["approaching — নিকটবর্তীভাবে"]
+}
+},
+{
+base:"Approve", meaning:"অনুমোদন করা",
+columns:{
+v:["approve — অনুমোদন করা"],
+n:["approval — অনুমোদন","approver — অনুমোদনকারী"],
+adj:["approved — অনুমোদিত","approvable — অনুমোদনযোগ্য"],
+adv:["approvingly — সম্মতিসূচকভাবে"]
+}
+},
+{
+base:"Aware", meaning:"সচেতন",
+columns:{
+v:["__"],
+n:["awareness — সচেতনতা"],
+adj:["aware — সচেতন","unaware — অসচেতন"],
+adv:["knowingly — জেনেশুনে"]
+}
+},
+{
+base:"Avoid", meaning:"এড়িয়ে চলা",
+columns:{
+v:["avoid — এড়িয়ে চলা"],
+n:["avoidance — পরিহার"],
+adj:["avoidable — এড়ানো সম্ভব","unavoidable — অনিবার্য"],
+adv:["avoidably — এড়ানো সম্ভব এমনভাবে"]
+}
+},
+{
+base:"Balance", meaning:"ভারসাম্য",
+columns:{
+v:["balance — ভারসাম্য বজায় রাখা"],
+n:["balance — ভারসাম্য","imbalance — ভারসাম্যহীনতা"],
+adj:["balanced — ভারসাম্যপূর্ণ","imbalanced — ভারসাম্যহীন"],
+adv:["balancedly — ভারসাম্যপূর্ণভাবে"]
+}
+},
+{
+base:"Behave", meaning:"আচরণ করা",
+columns:{
+v:["behave — আচরণ করা"],
+n:["behavior — আচরণ","behaviorist — আচরণবাদী"],
+adj:["behavioral — আচরণগত","well-behaved — সদাচারী"],
+adv:["behaviorally — আচরণগতভাবে"]
+}
+},
+{
+base:"Belong", meaning:"অন্তর্ভুক্ত হওয়া / কারও হওয়া",
+columns:{
+v:["belong — অন্তর্ভুক্ত হওয়া"],
+n:["belonging — আপনত্ব / অন্তর্ভুক্তির অনুভূতি","belongings — ব্যক্তিগত জিনিসপত্র"],
+adj:["belonging — অন্তর্ভুক্তিমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Brave", meaning:"সাহসী",
+columns:{
+v:["brave — সাহসের সঙ্গে মোকাবিলা করা"],
+n:["bravery — সাহস","braveness — সাহসিকতা"],
+adj:["brave — সাহসী"],
+adv:["bravely — সাহসের সঙ্গে"]
+}
+},
+{
+base:"Bright", meaning:"উজ্জ্বল / মেধাবী",
+columns:{
+v:["brighten — উজ্জ্বল করা"],
+n:["brightness — উজ্জ্বলতা"],
+adj:["bright — উজ্জ্বল / মেধাবী"],
+adv:["brightly — উজ্জ্বলভাবে"]
+}
+},
+{
+base:"Broad", meaning:"প্রশস্ত / বিস্তৃত",
+columns:{
+v:["broaden — প্রশস্ত করা / বিস্তৃত করা"],
+n:["breadth — প্রস্থ / ব্যাপ্তি"],
+adj:["broad — প্রশস্ত","broad-minded — উদারমনা"],
+adv:["broadly — ব্যাপকভাবে"]
+}
+},
+{
+base:"Build", meaning:"নির্মাণ করা",
+columns:{
+v:["build — নির্মাণ করা"],
+n:["building — ভবন / নির্মাণ","builder — নির্মাতা"],
+adj:["built — নির্মিত","buildable — নির্মাণযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Busy", meaning:"ব্যস্ত",
+columns:{
+v:["busy oneself — নিজেকে ব্যস্ত রাখা"],
+n:["business — ব্যবসা / কাজ","busyness — ব্যস্ততা"],
+adj:["busy — ব্যস্ত"],
+adv:["busily — ব্যস্তভাবে"]
+}
+},
+{
+base:"Calculate", meaning:"হিসাব করা",
+columns:{
+v:["calculate — হিসাব করা"],
+n:["calculation — হিসাব","calculator — গণনাকারী যন্ত্র"],
+adj:["calculable — হিসাবযোগ্য","calculated — হিসাবকৃত"],
+adv:["calculably — হিসাব করা যায় এমনভাবে"]
+}
+},
+{
+base:"Calm", meaning:"শান্ত",
+columns:{
+v:["calm — শান্ত করা"],
+n:["calm — শান্ত অবস্থা","calmness — শান্তভাব"],
+adj:["calm — শান্ত"],
+adv:["calmly — শান্তভাবে"]
+}
+},
+{
+base:"Capable", meaning:"সক্ষম",
+columns:{
+v:["enable — সক্ষম করা"],
+n:["capability — সামর্থ্য","incapacity — অক্ষমতা"],
+adj:["capable — সক্ষম","incapable — অক্ষম"],
+adv:["capably — দক্ষতার সঙ্গে"]
+}
+},
+{
+base:"Capture", meaning:"ধরা / আটক করা",
+columns:{
+v:["capture — ধরা / আটক করা"],
+n:["capture — আটক / দখল","captor — আটককারী"],
+adj:["captured — আটককৃত","capturable — ধরা সম্ভব এমন"],
+adv:["__"]
+}
+},
+{
+base:"Cause", meaning:"কারণ / ঘটানো",
+columns:{
+v:["cause — ঘটানো / কারণ হওয়া"],
+n:["cause — কারণ","causation — কার্যকারণ"],
+adj:["causal — কারণসংক্রান্ত","causative — কারণসৃষ্টিকারী"],
+adv:["causally — কার্যকারণগতভাবে"]
+}
+},
+{
+base:"Certain", meaning:"নিশ্চিত",
+columns:{
+v:["__"],
+n:["certainty — নিশ্চয়তা","uncertainty — অনিশ্চয়তা"],
+adj:["certain — নিশ্চিত","uncertain — অনিশ্চিত"],
+adv:["certainly — নিশ্চয়ই","uncertainly — অনিশ্চিতভাবে"]
+}
+},
+{
+base:"Challenge", meaning:"চ্যালেঞ্জ / কঠিন কাজ",
+columns:{
+v:["challenge — চ্যালেঞ্জ করা"],
+n:["challenge — চ্যালেঞ্জ","challenger — প্রতিদ্বন্দ্বী"],
+adj:["challenging — চ্যালেঞ্জিং / কঠিন","challenged — চ্যালেঞ্জের মুখোমুখি"],
+adv:["challengingly — চ্যালেঞ্জের ভঙ্গিতে"]
+}
+},
+{
+base:"Character", meaning:"চরিত্র",
+columns:{
+v:["characterize — বৈশিষ্ট্য বর্ণনা করা"],
+n:["character — চরিত্র","characterization — চরিত্রায়ণ"],
+adj:["characteristic — বৈশিষ্ট্যপূর্ণ","characterless — চরিত্রহীন"],
+adv:["characteristically — বৈশিষ্ট্যগতভাবে"]
+}
+},
+{
+base:"Charge", meaning:"দায়িত্ব / মূল্য ধার্য করা",
+columns:{
+v:["charge — মূল্য ধার্য করা / অভিযোগ আনা"],
+n:["charge — মূল্য / অভিযোগ","charger — চার্জার"],
+adj:["chargeable — মূল্য ধার্যযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Clarify", meaning:"পরিষ্কার করা / স্পষ্ট করা",
+columns:{
+v:["clarify — স্পষ্ট করা"],
+n:["clarity — স্পষ্টতা","clarification — ব্যাখ্যা / স্পষ্টীকরণ"],
+adj:["clear — পরিষ্কার","clear-cut — সুস্পষ্ট"],
+adv:["clearly — স্পষ্টভাবে"]
+}
+},
+{
+base:"Classify", meaning:"শ্রেণিবদ্ধ করা",
+columns:{
+v:["classify — শ্রেণিবদ্ধ করা"],
+n:["classification — শ্রেণিবিভাগ","classifier — শ্রেণিবিন্যাসকারী"],
+adj:["classified — শ্রেণিবদ্ধ / গোপনীয়","classifiable — শ্রেণিবদ্ধযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Clean", meaning:"পরিষ্কার",
+columns:{
+v:["clean — পরিষ্কার করা"],
+n:["cleanliness — পরিচ্ছন্নতা","cleaner — পরিষ্কারক"],
+adj:["clean — পরিষ্কার"],
+adv:["cleanly — পরিচ্ছন্নভাবে"]
+}
+},
+{
+base:"Clear", meaning:"স্পষ্ট / পরিষ্কার",
+columns:{
+v:["clear — পরিষ্কার করা"],
+n:["clarity — স্পষ্টতা","clearance — ছাড়পত্র / অবকাশ"],
+adj:["clear — স্পষ্ট / পরিষ্কার","unclear — অস্পষ্ট"],
+adv:["clearly — স্পষ্টভাবে"]
+}
+},
+{
+base:"Collect", meaning:"সংগ্রহ করা",
+columns:{
+v:["collect — সংগ্রহ করা"],
+n:["collection — সংগ্রহ","collector — সংগ্রাহক"],
+adj:["collective — সমষ্টিগত","collectible — সংগ্রহযোগ্য"],
+adv:["collectively — সম্মিলিতভাবে"]
+}
+},
+{
+base:"Combine", meaning:"একত্রিত করা",
+columns:{
+v:["combine — একত্রিত করা"],
+n:["combination — সমন্বয় / সংমিশ্রণ"],
+adj:["combined — সম্মিলিত","combinable — একত্র করা যায় এমন"],
+adv:["__"]
+}
+},
+{
+base:"Comfort", meaning:"আরাম / সান্ত্বনা",
+columns:{
+v:["comfort — সান্ত্বনা দেওয়া"],
+n:["comfort — আরাম / সান্ত্বনা","comforter — সান্ত্বনাদাতা"],
+adj:["comfortable — আরামদায়ক","uncomfortable — অস্বস্তিকর"],
+adv:["comfortably — আরামে","uncomfortably — অস্বস্তিকরভাবে"]
+}
+},
+{
+base:"Commit", meaning:"প্রতিশ্রুতিবদ্ধ হওয়া / সংঘটিত করা",
+columns:{
+v:["commit — সংঘটিত করা / প্রতিশ্রুতিবদ্ধ হওয়া"],
+n:["commitment — অঙ্গীকার","commission — দায়িত্ব / কমিশন"],
+adj:["committed — প্রতিশ্রুতিবদ্ধ","committal — অঙ্গীকারসংক্রান্ত"],
+adv:["committedly — অঙ্গীকারের সঙ্গে"]
+}
+},
+{
+base:"Common", meaning:"সাধারণ",
+columns:{
+v:["__"],
+n:["commonality — সাধারণ বৈশিষ্ট্য","commonness — সাধারণত্ব"],
+adj:["common — সাধারণ","uncommon — অস্বাভাবিক / বিরল"],
+adv:["commonly — সাধারণত"]
+}
+},
+{
+base:"Compare", meaning:"তুলনা করা",
+columns:{
+v:["compare — তুলনা করা"],
+n:["comparison — তুলনা","comparator — তুলনাকারী"],
+adj:["comparable — তুলনীয়","comparative — তুলনামূলক"],
+adv:["comparatively — তুলনামূলকভাবে"]
+}
+},
+{
+base:"Confuse", meaning:"বিভ্রান্ত করা",
+columns:{
+v:["confuse — বিভ্রান্ত করা"],
+n:["confusion — বিভ্রান্তি"],
+adj:["confused — বিভ্রান্ত","confusing — বিভ্রান্তিকর"],
+adv:["confusedly — বিভ্রান্তভাবে"]
+}
+},
+{
+base:"Connect", meaning:"সংযুক্ত করা",
+columns:{
+v:["connect — সংযুক্ত করা"],
+n:["connection — সংযোগ","connector — সংযোগকারী"],
+adj:["connected — সংযুক্ত","connective — সংযোজক"],
+adv:["connectively — সংযোগমূলকভাবে"]
+}
+},
+{
+base:"Consider", meaning:"বিবেচনা করা",
+columns:{
+v:["consider — বিবেচনা করা"],
+n:["consideration — বিবেচনা","considerateness — বিবেচনাশীলতা"],
+adj:["considerate — বিবেচনাশীল","considerable — উল্লেখযোগ্য"],
+adv:["considerately — বিবেচনার সঙ্গে","considerably — উল্লেখযোগ্যভাবে"]
+}
+},
+{
+base:"Consist", meaning:"গঠিত হওয়া",
+columns:{
+v:["consist — গঠিত হওয়া"],
+n:["consistency — সামঞ্জস্য / ধারাবাহিকতা"],
+adj:["consistent — সামঞ্জস্যপূর্ণ","inconsistent — অসামঞ্জস্যপূর্ণ"],
+adv:["consistently — ধারাবাহিকভাবে","inconsistently — অসামঞ্জস্যপূর্ণভাবে"]
+}
+},
+{
+base:"Construct", meaning:"নির্মাণ করা",
+columns:{
+v:["construct — নির্মাণ করা"],
+n:["construction — নির্মাণ","constructor — নির্মাতা"],
+adj:["constructive — গঠনমূলক","constructed — নির্মিত"],
+adv:["constructively — গঠনমূলকভাবে"]
+}
+},
+{
+base:"Contain", meaning:"ধারণ করা",
+columns:{
+v:["contain — ধারণ করা"],
+n:["container — পাত্র / ধারক","containment — নিয়ন্ত্রণ / ধারণ"],
+adj:["contained — সংযত","containable — ধারণযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Continue", meaning:"চালিয়ে যাওয়া",
+columns:{
+v:["continue — চালিয়ে যাওয়া"],
+n:["continuation — ধারাবাহিকতা","continuity — নিরবচ্ছিন্নতা"],
+adj:["continuous — অবিরাম","continual — বারবার ঘটে এমন"],
+adv:["continuously — অবিরামভাবে","continually — বারবার"]
+}
+},
+{
+base:"Contribute", meaning:"অবদান রাখা",
+columns:{
+v:["contribute — অবদান রাখা"],
+n:["contribution — অবদান","contributor — অবদানকারী"],
+adj:["contributory — অবদানমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Control", meaning:"নিয়ন্ত্রণ করা",
+columns:{
+v:["control — নিয়ন্ত্রণ করা"],
+n:["control — নিয়ন্ত্রণ","controller — নিয়ন্ত্রক"],
+adj:["controllable — নিয়ন্ত্রণযোগ্য","controlled — নিয়ন্ত্রিত"],
+adv:["controllably — নিয়ন্ত্রণযোগ্যভাবে"]
+}
+},
+{
+base:"Convince", meaning:"বিশ্বাস করানো",
+columns:{
+v:["convince — বিশ্বাস করানো"],
+n:["conviction — দৃঢ় বিশ্বাস","convincer — বিশ্বাস করাতে সক্ষম ব্যক্তি"],
+adj:["convincing — বিশ্বাসযোগ্য","convinced — নিশ্চিত / বিশ্বাসী"],
+adv:["convincingly — বিশ্বাসযোগ্যভাবে"]
+}
+},
+{
+base:"Correct", meaning:"সঠিক / সংশোধন করা",
+columns:{
+v:["correct — সংশোধন করা"],
+n:["correction — সংশোধন","correctness — শুদ্ধতা"],
+adj:["correct — সঠিক","incorrect — ভুল"],
+adv:["correctly — সঠিকভাবে","incorrectly — ভুলভাবে"]
+}
+},
+{
+base:"Courage", meaning:"সাহস",
+columns:{
+v:["encourage — সাহস জোগানো"],
+n:["courage — সাহস","encouragement — উৎসাহ"],
+adj:["courageous — সাহসী","discouraged — নিরুৎসাহিত"],
+adv:["courageously — সাহসের সঙ্গে"]
+}
+},
+{
+base:"Criticize", meaning:"সমালোচনা করা",
+columns:{
+v:["criticize — সমালোচনা করা"],
+n:["criticism — সমালোচনা","critic — সমালোচক"],
+adj:["critical — সমালোচনামূলক / গুরুত্বপূর্ণ","criticizable — সমালোচনাযোগ্য"],
+adv:["critically — সমালোচনামূলকভাবে"]
+}
+},
+{
+base:"Curious", meaning:"কৌতূহলী",
+columns:{
+v:["__"],
+n:["curiosity — কৌতূহল"],
+adj:["curious — কৌতূহলী"],
+adv:["curiously — কৌতূহলভরে"]
+}
+},
+{
+base:"Damage", meaning:"ক্ষতি",
+columns:{
+v:["damage — ক্ষতি করা"],
+n:["damage — ক্ষতি","damager — ক্ষতিসাধনকারী"],
+adj:["damaged — ক্ষতিগ্রস্ত","damaging — ক্ষতিকর"],
+adv:["damagingly — ক্ষতিকরভাবে"]
+}
+},
+{
+base:"Danger", meaning:"বিপদ",
+columns:{
+v:["endanger — বিপন্ন করা"],
+n:["danger — বিপদ","endangerment — বিপন্নতা"],
+adj:["dangerous — বিপজ্জনক","endangered — বিপন্ন"],
+adv:["dangerously — বিপজ্জনকভাবে"]
+}
+},
+{
+base:"Dark", meaning:"অন্ধকার",
+columns:{
+v:["darken — অন্ধকার করা"],
+n:["darkness — অন্ধকার"],
+adj:["dark — অন্ধকার"],
+adv:["darkly — অন্ধকারভাবে"]
+}
+},
+{
+base:"Deal", meaning:"লেনদেন / মোকাবিলা করা",
+columns:{
+v:["deal — মোকাবিলা করা / লেনদেন করা"],
+n:["deal — চুক্তি / লেনদেন","dealer — ব্যবসায়ী"],
+adj:["dealing — লেনদেনসংক্রান্ত"],
+adv:["__"]
+}
+},
+{
+base:"Debate", meaning:"বিতর্ক করা",
+columns:{
+v:["debate — বিতর্ক করা"],
+n:["debate — বিতর্ক","debater — বিতার্কিক"],
+adj:["debatable — বিতর্কযোগ্য","debated — আলোচিত"],
+adv:["debatably — বিতর্কের অবকাশ রেখে"]
+}
+},
+{
+base:"Declare", meaning:"ঘোষণা করা",
+columns:{
+v:["declare — ঘোষণা করা"],
+n:["declaration — ঘোষণা","declarer — ঘোষণাকারী"],
+adj:["declarative — ঘোষণামূলক","declared — ঘোষিত"],
+adv:["declaratively — ঘোষণামূলকভাবে"]
+}
+},
+{
+base:"Decorate", meaning:"সাজানো",
+columns:{
+v:["decorate — সাজানো"],
+n:["decoration — সাজসজ্জা","decorator — সাজসজ্জাকারী"],
+adj:["decorative — শোভাবর্ধক","decorated — সজ্জিত"],
+adv:["decoratively — শোভাবর্ধকভাবে"]
+}
+},
+{
+base:"Define", meaning:"সংজ্ঞায়িত করা",
+columns:{
+v:["define — সংজ্ঞায়িত করা"],
+n:["definition — সংজ্ঞা","definer — সংজ্ঞাদাতা"],
+adj:["definite — নির্দিষ্ট","definable — সংজ্ঞায়িতযোগ্য"],
+adv:["definitely — অবশ্যই / নিশ্চিতভাবে"]
+}
+},
+{
+base:"Deliver", meaning:"পৌঁছে দেওয়া / প্রদান করা",
+columns:{
+v:["deliver — পৌঁছে দেওয়া / প্রদান করা"],
+n:["delivery — সরবরাহ / পৌঁছে দেওয়া","deliverer — সরবরাহকারী"],
+adj:["deliverable — সরবরাহযোগ্য","delivered — পৌঁছে দেওয়া হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Demand", meaning:"চাহিদা / দাবি করা",
+columns:{
+v:["demand — দাবি করা"],
+n:["demand — চাহিদা / দাবি"],
+adj:["demanding — কঠিন / বেশি পরিশ্রমসাধ্য"],
+adv:["demandingly — কঠিনভাবে"]
+}
+},
+{
+base:"Deny", meaning:"অস্বীকার করা",
+columns:{
+v:["deny — অস্বীকার করা"],
+n:["denial — অস্বীকার","denier — অস্বীকারকারী"],
+adj:["deniable — অস্বীকারযোগ্য","undeniable — অনস্বীকার্য"],
+adv:["undeniably — নিঃসন্দেহে"]
+}
+},
+{
+base:"Desire", meaning:"আকাঙ্ক্ষা",
+columns:{
+v:["desire — আকাঙ্ক্ষা করা"],
+n:["desire — আকাঙ্ক্ষা","desirability — কাম্যতা"],
+adj:["desirable — কাম্য","undesirable — অনাকাঙ্ক্ষিত"],
+adv:["desirably — কাম্যভাবে"]
+}
+},
+{
+base:"Destroy", meaning:"ধ্বংস করা",
+columns:{
+v:["destroy — ধ্বংস করা"],
+n:["destruction — ধ্বংস","destroyer — ধ্বংসকারী"],
+adj:["destructive — ধ্বংসাত্মক","destroyed — ধ্বংসপ্রাপ্ত"],
+adv:["destructively — ধ্বংসাত্মকভাবে"]
+}
+},
+{
+base:"Determine", meaning:"নির্ধারণ করা",
+columns:{
+v:["determine — নির্ধারণ করা"],
+n:["determination — দৃঢ় সংকল্প / নির্ধারণ","determiner — নির্ধারক"],
+adj:["determined — দৃঢ়প্রতিজ্ঞ","determinable — নির্ধারণযোগ্য"],
+adv:["determinedly — দৃঢ়প্রতিজ্ঞভাবে"]
+}
+},
+{
+base:"Differ", meaning:"ভিন্ন হওয়া",
+columns:{
+v:["differ — ভিন্ন হওয়া"],
+n:["difference — পার্থক্য","differentiation — পার্থক্যকরণ"],
+adj:["different — ভিন্ন","differential — পার্থক্যসূচক"],
+adv:["differently — ভিন্নভাবে"]
+}
+},
+{
+base:"Direct", meaning:"নির্দেশনা দেওয়া / সরাসরি",
+columns:{
+v:["direct — নির্দেশনা দেওয়া / পরিচালনা করা"],
+n:["direction — দিক / নির্দেশনা","director — পরিচালক"],
+adj:["direct — সরাসরি","directive — নির্দেশনামূলক"],
+adv:["directly — সরাসরি"]
+}
+},
+{
+base:"Discover", meaning:"আবিষ্কার করা",
+columns:{
+v:["discover — আবিষ্কার করা"],
+n:["discovery — আবিষ্কার","discoverer — আবিষ্কারক"],
+adj:["discoverable — আবিষ্কারযোগ্য","discovered — আবিষ্কৃত"],
+adv:["__"]
+}
+},
+{
+base:"Discuss", meaning:"আলোচনা করা",
+columns:{
+v:["discuss — আলোচনা করা"],
+n:["discussion — আলোচনা","discussant — আলোচক"],
+adj:["discussable — আলোচনাযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Divide", meaning:"ভাগ করা",
+columns:{
+v:["divide — ভাগ করা"],
+n:["division — বিভাগ / বিভাজন","divider — বিভাজক"],
+adj:["divisible — বিভাজ্য","divided — বিভক্ত"],
+adv:["divisibly — বিভাজ্যভাবে"]
+}
+},
+{
+base:"Doubt", meaning:"সন্দেহ",
+columns:{
+v:["doubt — সন্দেহ করা"],
+n:["doubt — সন্দেহ","doubtfulness — সন্দেহপ্রবণতা"],
+adj:["doubtful — সন্দেহজনক / সন্দিহান","doubtless — নিঃসন্দেহ"],
+adv:["doubtfully — সন্দেহের সঙ্গে","doubtlessly — নিঃসন্দেহে"]
+}
+},
+{
+base:"Draw", meaning:"আঁকা / টানা",
+columns:{
+v:["draw — আঁকা / টানা"],
+n:["drawing — অঙ্কন","drawer — ড্রয়ার / অঙ্কনকারী"],
+adj:["drawn — আঁকা / টানা"],
+adv:["__"]
+}
+},
+{
+base:"Dream", meaning:"স্বপ্ন",
+columns:{
+v:["dream — স্বপ্ন দেখা"],
+n:["dream — স্বপ্ন","dreamer — স্বপ্নদ্রষ্টা"],
+adj:["dreamy — স্বপ্নময়","dreamless — স্বপ্নহীন"],
+adv:["dreamily — স্বপ্নময়ভাবে"]
+}
+},
+{
+base:"Dress", meaning:"পোশাক / পোশাক পরা",
+columns:{
+v:["dress — পোশাক পরা / পরানো"],
+n:["dress — পোশাক","dresser — পোশাক রাখার আলমারি / পোশাক পরিধানকারী"],
+adj:["dressed — পোশাক পরা","dressy — সাজানো-গোছানো"],
+adv:["__"]
+}
+},
+{
+base:"Drive", meaning:"গাড়ি চালানো",
+columns:{
+v:["drive — গাড়ি চালানো"],
+n:["driver — চালক","driving — গাড়ি চালানো"],
+adj:["driving — চালিকাশক্তিস্বরূপ","driven — চালিত / দৃঢ়প্রতিজ্ঞ"],
+adv:["__"]
+}
+},
+{
+base:"Duty", meaning:"কর্তব্য",
+columns:{
+v:["__"],
+n:["duty — কর্তব্য","dutifulness — কর্তব্যপরায়ণতা"],
+adj:["dutiful — কর্তব্যপরায়ণ","duty-bound — কর্তব্যে বাধ্য"],
+adv:["dutifully — কর্তব্যপরায়ণভাবে"]
+}
+},
+{
+base:"Eager", meaning:"আগ্রহী / উৎসুক",
+columns:{
+v:["__"],
+n:["eagerness — আগ্রহ / উৎসুকতা"],
+adj:["eager — আগ্রহী"],
+adv:["eagerly — আগ্রহভরে"]
+}
+},
+{
+base:"Earn", meaning:"উপার্জন করা",
+columns:{
+v:["earn — উপার্জন করা"],
+n:["earnings — উপার্জন","earner — উপার্জনকারী"],
+adj:["earned — অর্জিত","earnest — আন্তরিক"],
+adv:["earnestly — আন্তরিকভাবে"]
+}
+},
+{
+base:"Easy", meaning:"সহজ",
+columns:{
+v:["ease — সহজ করা / স্বস্তি দেওয়া"],
+n:["ease — স্বাচ্ছন্দ্য / সহজতা"],
+adj:["easy — সহজ","uneasy — অস্বস্তিকর"],
+adv:["easily — সহজে","uneasily — অস্বস্তির সঙ্গে"]
+}
+},
+{
+base:"Effect", meaning:"প্রভাব / ফল",
+columns:{
+v:["effect — কার্যকর করা / ঘটানো"],
+n:["effect — প্রভাব / ফল","effectiveness — কার্যকারিতা"],
+adj:["effective — কার্যকর","ineffective — অকার্যকর"],
+adv:["effectively — কার্যকরভাবে","ineffectively — অকার্যকরভাবে"]
+}
+},
+{
+base:"Efficient", meaning:"দক্ষ / কার্যকর",
+columns:{
+v:["__"],
+n:["efficiency — দক্ষতা","inefficiency — অদক্ষতা"],
+adj:["efficient — দক্ষ","inefficient — অদক্ষ"],
+adv:["efficiently — দক্ষতার সঙ্গে","inefficiently — অদক্ষভাবে"]
+}
+},
+{
+base:"Elect", meaning:"নির্বাচিত করা",
+columns:{
+v:["elect — নির্বাচিত করা"],
+n:["election — নির্বাচন","elector — ভোটার","electorate — ভোটারসমাজ"],
+adj:["elective — ঐচ্ছিক / নির্বাচনী","elected — নির্বাচিত"],
+adv:["electorally — নির্বাচনীভাবে"]
+}
+},
+{
+base:"Educate", meaning:"শিক্ষা দেওয়া",
+columns:{
+v:["educate — শিক্ষা দেওয়া"],
+n:["education — শিক্ষা","educator — শিক্ষাবিদ"],
+adj:["educational — শিক্ষামূলক","educated — শিক্ষিত"],
+adv:["educationally — শিক্ষাগতভাবে"]
+}
+},
+{
+base:"Edit", meaning:"সম্পাদনা করা",
+columns:{
+v:["edit — সম্পাদনা করা"],
+n:["edition — সংস্করণ","editor — সম্পাদক","editing — সম্পাদনা"],
+adj:["edited — সম্পাদিত","editorial — সম্পাদকীয়"],
+adv:["editorially — সম্পাদকীয়ভাবে"]
+}
+},
+{
+base:"Enter", meaning:"প্রবেশ করা",
+columns:{
+v:["enter — প্রবেশ করা"],
+n:["entry — প্রবেশ / প্রবেশপথ","entrant — অংশগ্রহণকারী"],
+adj:["enterable — প্রবেশযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Entertain", meaning:"বিনোদন দেওয়া",
+columns:{
+v:["entertain — বিনোদন দেওয়া"],
+n:["entertainment — বিনোদন","entertainer — বিনোদনদাতা"],
+adj:["entertaining — বিনোদনমূলক","entertained — আনন্দিত"],
+adv:["entertainingly — বিনোদনমূলকভাবে"]
+}
+},
+{
+base:"Environment", meaning:"পরিবেশ",
+columns:{
+v:["__"],
+n:["environment — পরিবেশ","environmentalist — পরিবেশবাদী"],
+adj:["environmental — পরিবেশগত","environmentally friendly — পরিবেশবান্ধব"],
+adv:["environmentally — পরিবেশগতভাবে"]
+}
+},
+{
+base:"Equal", meaning:"সমান",
+columns:{
+v:["equal — সমান হওয়া / সমান করা"],
+n:["equality — সমতা","inequality — অসমতা"],
+adj:["equal — সমান","unequal — অসমান"],
+adv:["equally — সমানভাবে","unequally — অসমানভাবে"]
+}
+},
+{
+base:"Equip", meaning:"সজ্জিত করা",
+columns:{
+v:["equip — সজ্জিত করা"],
+n:["equipment — সরঞ্জাম","equipping — সজ্জিতকরণ"],
+adj:["equipped — সজ্জিত","unequipped — অসজ্জিত"],
+adv:["__"]
+}
+},
+{
+base:"Escape", meaning:"পালিয়ে যাওয়া",
+columns:{
+v:["escape — পালিয়ে যাওয়া"],
+n:["escape — পলায়ন","escapee — পলাতক ব্যক্তি"],
+adj:["escapable — এড়ানো সম্ভব","inescapable — অনিবার্য"],
+adv:["inescapably — অনিবার্যভাবে"]
+}
+},
+{
+base:"Estimate", meaning:"আনুমানিক হিসাব করা",
+columns:{
+v:["estimate — আনুমানিক হিসাব করা"],
+n:["estimate — আনুমানিক হিসাব","estimation — অনুমান"],
+adj:["estimated — আনুমানিক","estimable — প্রশংসনীয়"],
+adv:["estimably — প্রশংসার যোগ্যভাবে"]
+}
+},
+{
+base:"Evaluate", meaning:"মূল্যায়ন করা",
+columns:{
+v:["evaluate — মূল্যায়ন করা"],
+n:["evaluation — মূল্যায়ন","evaluator — মূল্যায়নকারী"],
+adj:["evaluative — মূল্যায়নমূলক","evaluated — মূল্যায়িত"],
+adv:["evaluatively — মূল্যায়নমূলকভাবে"]
+}
+},
+{
+base:"Event", meaning:"ঘটনা",
+columns:{
+v:["__"],
+n:["event — ঘটনা","eventuality — সম্ভাব্য ঘটনা"],
+adj:["eventful — ঘটনাবহুল","eventual — চূড়ান্ত"],
+adv:["eventually — অবশেষে"]
+}
+},
+{
+base:"Evidence", meaning:"প্রমাণ",
+columns:{
+v:["evidence — প্রমাণ করা"],
+n:["evidence — প্রমাণ","evidentiality — প্রমাণের বৈশিষ্ট্য"],
+adj:["evident — স্পষ্ট","evidential — প্রমাণসংক্রান্ত"],
+adv:["evidently — স্পষ্টতই"]
+}
+},
+{
+base:"Excite", meaning:"উত্তেজিত করা / আনন্দিত করা",
+columns:{
+v:["excite — উত্তেজিত করা"],
+n:["excitement — উত্তেজনা / আনন্দ","excitation — উদ্দীপনা"],
+adj:["exciting — রোমাঞ্চকর","excited — উত্তেজিত"],
+adv:["excitedly — উত্তেজিতভাবে","excitingly — রোমাঞ্চকরভাবে"]
+}
+},
+{
+base:"Excuse", meaning:"ক্ষমা করা / অজুহাত",
+columns:{
+v:["excuse — ক্ষমা করা"],
+n:["excuse — অজুহাত","excuser — ক্ষমাপ্রার্থী"],
+adj:["excusable — ক্ষমাযোগ্য","inexcusable — অমার্জনীয়"],
+adv:["excusingly — ক্ষমার ভঙ্গিতে"]
+}
+},
+{
+base:"Exercise", meaning:"অনুশীলন করা",
+columns:{
+v:["exercise — অনুশীলন করা"],
+n:["exercise — অনুশীলন","exerciser — ব্যায়ামকারী"],
+adj:["exercisable — প্রয়োগযোগ্য","exercised — অনুশীলিত"],
+adv:["__"]
+}
+},
+{
+base:"Experience", meaning:"অভিজ্ঞতা",
+columns:{
+v:["experience — অভিজ্ঞতা অর্জন করা"],
+n:["experience — অভিজ্ঞতা","experiencer — অভিজ্ঞতালাভকারী"],
+adj:["experienced — অভিজ্ঞ","experiential — অভিজ্ঞতাভিত্তিক"],
+adv:["experientially — অভিজ্ঞতার ভিত্তিতে"]
+}
+},
+{
+base:"Experiment", meaning:"পরীক্ষা-নিরীক্ষা",
+columns:{
+v:["experiment — পরীক্ষা-নিরীক্ষা করা"],
+n:["experiment — পরীক্ষা-নিরীক্ষা","experimentation — পরীক্ষণ"],
+adj:["experimental — পরীক্ষামূলক","experimentalist — পরীক্ষণকারী"],
+adv:["experimentally — পরীক্ষামূলকভাবে"]
+}
+},
+{
+base:"Express", meaning:"প্রকাশ করা",
+columns:{
+v:["express — প্রকাশ করা"],
+n:["expression — প্রকাশ / অভিব্যক্তি","expressiveness — প্রকাশক্ষমতা"],
+adj:["expressive — অভিব্যক্তিপূর্ণ","express — দ্রুতগামী"],
+adv:["expressively — অভিব্যক্তিপূর্ণভাবে"]
+}
+},
+{
+base:"Extend", meaning:"বাড়ানো / প্রসারিত করা",
+columns:{
+v:["extend — বাড়ানো / প্রসারিত করা"],
+n:["extension — সম্প্রসারণ","extent — পরিমাণ / ব্যাপ্তি"],
+adj:["extended — বর্ধিত","extensive — ব্যাপক"],
+adv:["extensively — ব্যাপকভাবে"]
+}
+},
+{
+base:"Extra", meaning:"অতিরিক্ত",
+columns:{
+v:["__"],
+n:["extra — অতিরিক্ত অংশ","excess — অতিরিক্ত পরিমাণ"],
+adj:["extra — অতিরিক্ত","extraordinary — অসাধারণ"],
+adv:["extraordinarily — অসাধারণভাবে"]
+}
+},
+{
+base:"Face", meaning:"মুখ / সম্মুখীন হওয়া",
+columns:{
+v:["face — সম্মুখীন হওয়া"],
+n:["face — মুখ","facial — মুখমণ্ডলসংক্রান্ত"],
+adj:["facial — মুখমণ্ডলসংক্রান্ত","faceless — মুখবিহীন"],
+adv:["facially — মুখমণ্ডলসংক্রান্তভাবে"]
+}
+},
+{
+base:"Fact", meaning:"তথ্য / সত্য",
+columns:{
+v:["__"],
+n:["fact — তথ্য / সত্য","factuality — বাস্তবতা"],
+adj:["factual — তথ্যভিত্তিক","factitious — কৃত্রিম"],
+adv:["factually — তথ্যগতভাবে"]
+}
+},
+{
+base:"Factory", meaning:"কারখানা",
+columns:{
+v:["manufacture — উৎপাদন করা"],
+n:["factory — কারখানা","manufacture — উৎপাদন"],
+adj:["manufacturing — উৎপাদনসংক্রান্ত","manufactured — উৎপাদিত"],
+adv:["__"]
+}
+},
+{
+base:"Fair", meaning:"ন্যায্য / মেলা",
+columns:{
+v:["__"],
+n:["fairness — ন্যায্যতা","fairness — সুবিচার"],
+adj:["fair — ন্যায্য / সুন্দর","unfair — অন্যায্য"],
+adv:["fairly — ন্যায্যভাবে / বেশ"]
+}
+},
+{
+base:"Faith", meaning:"বিশ্বাস",
+columns:{
+v:["__"],
+n:["faith — বিশ্বাস","faithfulness — বিশ্বস্ততা"],
+adj:["faithful — বিশ্বস্ত","faithless — অবিশ্বাসী"],
+adv:["faithfully — বিশ্বস্ততার সঙ্গে"]
+}
+},
+{
+base:"Feature", meaning:"বৈশিষ্ট্য",
+columns:{
+v:["feature — বৈশিষ্ট্য হিসেবে তুলে ধরা"],
+n:["feature — বৈশিষ্ট্য","featuring — অংশগ্রহণ"],
+adj:["featured — বিশেষভাবে তুলে ধরা","featureless — বৈশিষ্ট্যহীন"],
+adv:["__"]
+}
+},
+{
+base:"Finance", meaning:"অর্থায়ন / অর্থব্যবস্থা",
+columns:{
+v:["finance — অর্থায়ন করা"],
+n:["finance — অর্থব্যবস্থা","financier — অর্থলগ্নিকারী"],
+adj:["financial — আর্থিক","financed — অর্থায়িত"],
+adv:["financially — আর্থিকভাবে"]
+}
+},
+{
+base:"Fit", meaning:"উপযুক্ত / মানানসই",
+columns:{
+v:["fit — মানানসই হওয়া / উপযুক্ত করা"],
+n:["fitness — সুস্থতা / উপযুক্ততা","fit — উপযুক্ত অবস্থা"],
+adj:["fit — উপযুক্ত / সুস্থ","fitting — মানানসই"],
+adv:["fittingly — যথাযথভাবে"]
+}
+},
+{
+base:"Fix", meaning:"মেরামত করা / স্থির করা",
+columns:{
+v:["fix — মেরামত করা / স্থির করা"],
+n:["fix — সমাধান / মেরামত","fixation — স্থিরীকরণ"],
+adj:["fixed — স্থির / নির্দিষ্ট","fixable — মেরামতযোগ্য"],
+adv:["fixedly — একদৃষ্টিতে"]
+}
+},
+{
+base:"Flat", meaning:"সমতল / চ্যাপ্টা",
+columns:{
+v:["flatten — সমতল করা"],
+n:["flatness — সমতলতা","flat — ফ্ল্যাট / বাসা"],
+adj:["flat — সমতল / চ্যাপ্টা"],
+adv:["flatly — সরাসরি / দ্ব্যর্থহীনভাবে"]
+}
+},
+{
+base:"Focus", meaning:"মনোযোগ / কেন্দ্রবিন্দু",
+columns:{
+v:["focus — মনোযোগ কেন্দ্রীভূত করা"],
+n:["focus — মনোযোগ / কেন্দ্রবিন্দু","focusing — মনোযোগ কেন্দ্রীভবন"],
+adj:["focused — মনোযোগী","focal — কেন্দ্রীয়"],
+adv:["focally — কেন্দ্রীয়ভাবে"]
+}
+},
+{
+base:"Follow", meaning:"অনুসরণ করা",
+columns:{
+v:["follow — অনুসরণ করা"],
+n:["follower — অনুসারী","following — অনুসরণকারী গোষ্ঠী"],
+adj:["following — পরবর্তী","follow-up — পরবর্তী"],
+adv:["__"]
+}
+},
+{
+base:"Foreign", meaning:"বিদেশি",
+columns:{
+v:["__"],
+n:["foreigner — বিদেশি ব্যক্তি","foreignness — বিদেশি বৈশিষ্ট্য"],
+adj:["foreign — বিদেশি"],
+adv:["foreignly — বিদেশির মতো"]
+}
+},
+{
+base:"Form", meaning:"আকার / গঠন",
+columns:{
+v:["form — গঠন করা"],
+n:["form — আকার / গঠন","formation — গঠনপ্রক্রিয়া"],
+adj:["formal — আনুষ্ঠানিক","formative — গঠনমূলক"],
+adv:["formally — আনুষ্ঠানিকভাবে","formatively — গঠনমূলকভাবে"]
+}
+},
+{
+base:"Formal", meaning:"আনুষ্ঠানিক",
+columns:{
+v:["formalize — আনুষ্ঠানিক রূপ দেওয়া"],
+n:["formality — আনুষ্ঠানিকতা","formalization — আনুষ্ঠানিকীকরণ"],
+adj:["formal — আনুষ্ঠানিক","informal — অনানুষ্ঠানিক"],
+adv:["formally — আনুষ্ঠানিকভাবে","informally — অনানুষ্ঠানিকভাবে"]
+}
+},
+{
+base:"Fortunate", meaning:"ভাগ্যবান",
+columns:{
+v:["__"],
+n:["fortune — ভাগ্য / সম্পদ","fortunateness — সৌভাগ্য"],
+adj:["fortunate — ভাগ্যবান","unfortunate — দুর্ভাগা"],
+adv:["fortunately — সৌভাগ্যক্রমে","unfortunately — দুর্ভাগ্যবশত"]
+}
+},
+{
+base:"Fresh", meaning:"তাজা / সতেজ",
+columns:{
+v:["freshen — সতেজ করা"],
+n:["freshness — সতেজতা","freshener — সতেজকারী"],
+adj:["fresh — তাজা / সতেজ","freshened — সতেজ করা হয়েছে এমন"],
+adv:["freshly — সদ্য / সতেজভাবে"]
+}
+},
+{
+base:"Function", meaning:"কাজ / কার্যক্রম",
+columns:{
+v:["function — কাজ করা"],
+n:["function — কাজ / কার্যক্রম","functionality — কার্যকারিতা"],
+adj:["functional — কার্যকরী","functionless — কার্যহীন"],
+adv:["functionally — কার্যগতভাবে"]
+}
+},
+{
+base:"Future", meaning:"ভবিষ্যৎ",
+columns:{
+v:["__"],
+n:["future — ভবিষ্যৎ","futurity — ভবিষ্যৎকাল"],
+adj:["future — ভবিষ্যৎ","futuristic — ভবিষ্যৎধর্মী"],
+adv:["in future — ভবিষ্যতে"]
+}
+},
+{
+base:"Gather", meaning:"জড়ো করা",
+columns:{
+v:["gather — জড়ো করা"],
+n:["gathering — সমাবেশ","gatherer — সংগ্রহকারী"],
+adj:["gathered — সংগৃহীত","gathering — সমবেত"],
+adv:["__"]
+}
+},
+{
+base:"General", meaning:"সাধারণ / সামগ্রিক",
+columns:{
+v:["generalize — সাধারণীকরণ করা"],
+n:["generalization — সাধারণীকরণ","generality — সাধারণত্ব"],
+adj:["general — সাধারণ","generalized — সাধারণীকৃত"],
+adv:["generally — সাধারণত"]
+}
+},
+{
+base:"Generate", meaning:"উৎপন্ন করা",
+columns:{
+v:["generate — উৎপন্ন করা"],
+n:["generation — উৎপাদন / প্রজন্ম","generator — উৎপাদক"],
+adj:["generative — উৎপাদনক্ষম","generated — উৎপন্ন"],
+adv:["generatively — উৎপাদনমূলকভাবে"]
+}
+},
+{
+base:"Generous", meaning:"উদার",
+columns:{
+v:["__"],
+n:["generosity — উদারতা","generousness — উদার মনোভাব"],
+adj:["generous — উদার","ungenerous — অনুদার"],
+adv:["generously — উদারভাবে"]
+}
+},
+{
+base:"Gentle", meaning:"নম্র / কোমল",
+columns:{
+v:["gentle — নম্রভাবে পরিচালনা করা"],
+n:["gentleness — নম্রতা"],
+adj:["gentle — নম্র / কোমল","gentlemanly — ভদ্রোচিত"],
+adv:["gently — কোমলভাবে"]
+}
+},
+{
+base:"Gift", meaning:"উপহার / প্রতিভা",
+columns:{
+v:["gift — উপহার দেওয়া"],
+n:["gift — উপহার / প্রতিভা","giftedness — প্রতিভা"],
+adj:["gifted — প্রতিভাবান","giftless — উপহারহীন"],
+adv:["__"]
+}
+},
+{
+base:"Glory", meaning:"গৌরব",
+columns:{
+v:["glorify — গৌরবান্বিত করা"],
+n:["glory — গৌরব","glorification — মহিমান্বিতকরণ"],
+adj:["glorious — গৌরবময়","glorified — গৌরবান্বিত"],
+adv:["gloriously — গৌরবের সঙ্গে"]
+}
+},
+{
+base:"Govern", meaning:"শাসন করা",
+columns:{
+v:["govern — শাসন করা"],
+n:["government — সরকার","governor — শাসক / গভর্নর","governance — শাসনব্যবস্থা"],
+adj:["governmental — সরকারি","governable — শাসনযোগ্য"],
+adv:["governmentally — সরকারি পর্যায়ে"]
+}
+},
+{
+base:"Grace", meaning:"অনুগ্রহ / সৌন্দর্য",
+columns:{
+v:["grace — অনুগ্রহ করা / শোভিত করা"],
+n:["grace — অনুগ্রহ / সৌন্দর্য","gracefulness — সৌন্দর্যপূর্ণ ভঙ্গি"],
+adj:["graceful — মার্জিত","graceless — অমার্জিত"],
+adv:["gracefully — মার্জিতভাবে","gracelessly — অমার্জিতভাবে"]
+}
+},
+{
+base:"Habit", meaning:"অভ্যাস",
+columns:{
+v:["habituate — অভ্যস্ত করা"],
+n:["habit — অভ্যাস","habituation — অভ্যস্ততা"],
+adj:["habitual — অভ্যাসগত","habituated — অভ্যস্ত"],
+adv:["habitually — অভ্যাসবশত"]
+}
+},
+{
+base:"Handle", meaning:"পরিচালনা করা / হাতল",
+columns:{
+v:["handle — পরিচালনা করা / সামলানো"],
+n:["handle — হাতল","handler — পরিচালনাকারী"],
+adj:["handleable — সামলানো সম্ভব এমন","handled — পরিচালিত"],
+adv:["__"]
+}
+},
+{
+base:"Harm", meaning:"ক্ষতি",
+columns:{
+v:["harm — ক্ষতি করা"],
+n:["harm — ক্ষতি","harmfulness — ক্ষতিকরতা"],
+adj:["harmful — ক্ষতিকর","harmless — নিরীহ / ক্ষতিহীন"],
+adv:["harmfully — ক্ষতিকরভাবে","harmlessly — ক্ষতিহীনভাবে"]
+}
+},
+{
+base:"Health", meaning:"স্বাস্থ্য",
+columns:{
+v:["__"],
+n:["health — স্বাস্থ্য"],
+adj:["healthy — সুস্থ"],
+adv:["healthily — স্বাস্থ্যকরভাবে"]
+}
+},
+{
+base:"Heat", meaning:"তাপ / গরম করা",
+columns:{
+v:["heat — গরম করা"],
+n:["heat — তাপ"],
+adj:["heated — উত্তপ্ত"],
+adv:["heatedly — উত্তেজিতভাবে"]
+}
+},
+{
+base:"Height", meaning:"উচ্চতা",
+columns:{
+v:["heighten — বৃদ্ধি করা"],
+n:["height — উচ্চতা"],
+adj:["high — উঁচু"],
+adv:["highly — অত্যন্ত / উচ্চমাত্রায়"]
+}
+},
+{
+base:"Hide", meaning:"লুকানো",
+columns:{
+v:["hide — লুকানো"],
+n:["hiding — আত্মগোপন"],
+adj:["hidden — লুকানো"],
+adv:["__"]
+}
+},
+{
+base:"Honest", meaning:"সৎ",
+columns:{
+v:["__"],
+n:["honesty — সততা"],
+adj:["honest — সৎ"],
+adv:["honestly — সততার সঙ্গে"]
+}
+},
+{
+base:"Honor", meaning:"সম্মান করা",
+columns:{
+v:["honor — সম্মান করা"],
+n:["honor — সম্মান"],
+adj:["honorable — সম্মানযোগ্য"],
+adv:["honorably — সম্মানজনকভাবে"]
+}
+},
+{
+base:"Identify", meaning:"শনাক্ত করা",
+columns:{
+v:["identify — শনাক্ত করা"],
+n:["identification — শনাক্তকরণ", "identity — পরিচয়"],
+adj:["identifiable — শনাক্তযোগ্য", "identified — শনাক্তকৃত"],
+adv:["identifiably — শনাক্ত করা যায় এমনভাবে"]
+}
+},
+{
+base:"Ignore", meaning:"উপেক্ষা করা",
+columns:{
+v:["ignore — উপেক্ষা করা"],
+n:["ignorance — অজ্ঞতা"],
+adj:["ignorant — অজ্ঞ"],
+adv:["ignorantly — অজ্ঞতাবশত"]
+}
+},
+{
+base:"Illustrate", meaning:"উদাহরণ দিয়ে বোঝানো",
+columns:{
+v:["illustrate — উদাহরণ দিয়ে বোঝানো"],
+n:["illustration — চিত্রণ / উদাহরণ"],
+adj:["illustrative — ব্যাখ্যামূলক"],
+adv:["illustratively — উদাহরণের মাধ্যমে"]
+}
+},
+{
+base:"Imitate", meaning:"অনুকরণ করা",
+columns:{
+v:["imitate — অনুকরণ করা"],
+n:["imitation — অনুকরণ"],
+adj:["imitative — অনুকরণমূলক"],
+adv:["imitatively — অনুকরণ করে"]
+}
+},
+{
+base:"Import", meaning:"আমদানি করা",
+columns:{
+v:["import — আমদানি করা"],
+n:["import — আমদানি", "importer — আমদানিকারক"],
+adj:["imported — আমদানিকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Impress", meaning:"মুগ্ধ করা",
+columns:{
+v:["impress — মুগ্ধ করা"],
+n:["impression — ধারণা / প্রভাব"],
+adj:["impressive — চিত্তাকর্ষক", "impressed — মুগ্ধ"],
+adv:["impressively — চিত্তাকর্ষকভাবে"]
+}
+},
+{
+base:"Include", meaning:"অন্তর্ভুক্ত করা",
+columns:{
+v:["include — অন্তর্ভুক্ত করা"],
+n:["inclusion — অন্তর্ভুক্তি"],
+adj:["inclusive — অন্তর্ভুক্তিমূলক", "included — অন্তর্ভুক্ত"],
+adv:["inclusively — অন্তর্ভুক্তিমূলকভাবে"]
+}
+},
+{
+base:"Increase", meaning:"বৃদ্ধি করা",
+columns:{
+v:["increase — বৃদ্ধি করা"],
+n:["increase — বৃদ্ধি"],
+adj:["increased — বর্ধিত", "increasing — ক্রমবর্ধমান"],
+adv:["increasingly — ক্রমশ"]
+}
+},
+{
+base:"Indicate", meaning:"নির্দেশ করা",
+columns:{
+v:["indicate — নির্দেশ করা"],
+n:["indication — ইঙ্গিত / নির্দেশনা", "indicator — নির্দেশক"],
+adj:["indicative — নির্দেশক"],
+adv:["__"]
+}
+},
+{
+base:"Influence", meaning:"প্রভাবিত করা",
+columns:{
+v:["influence — প্রভাবিত করা"],
+n:["influence — প্রভাব", "influencer — প্রভাব বিস্তারকারী"],
+adj:["influential — প্রভাবশালী"],
+adv:["__"]
+}
+},
+{
+base:"Innovate", meaning:"নতুন কিছু উদ্ভাবন করা",
+columns:{
+v:["innovate — উদ্ভাবন করা"],
+n:["innovation — উদ্ভাবন", "innovator — উদ্ভাবক"],
+adj:["innovative — উদ্ভাবনী"],
+adv:["innovatively — উদ্ভাবনীভাবে"]
+}
+},
+{
+base:"Inquire", meaning:"জিজ্ঞাসা করা",
+columns:{
+v:["inquire — জিজ্ঞাসা করা"],
+n:["inquiry — অনুসন্ধান / জিজ্ঞাসা"],
+adj:["inquiring — অনুসন্ধিৎসু"],
+adv:["inquiringly — জিজ্ঞাসু দৃষ্টিতে"]
+}
+},
+{
+base:"Insist", meaning:"জোর দেওয়া",
+columns:{
+v:["insist — জোর দেওয়া"],
+n:["insistence — জোর / দৃঢ়তা"],
+adj:["insistent — জোরালো / অনড়"],
+adv:["insistently — জোর দিয়ে"]
+}
+},
+{
+base:"Inspect", meaning:"পরিদর্শন করা",
+columns:{
+v:["inspect — পরিদর্শন করা"],
+n:["inspection — পরিদর্শন", "inspector — পরিদর্শক"],
+adj:["inspectorial — পরিদর্শন-সংক্রান্ত"],
+adv:["__"]
+}
+},
+{
+base:"Install", meaning:"স্থাপন করা",
+columns:{
+v:["install — স্থাপন করা"],
+n:["installation — স্থাপন / ইনস্টলেশন", "installer — স্থাপনকারী"],
+adj:["installed — স্থাপিত"],
+adv:["__"]
+}
+},
+{
+base:"Instruct", meaning:"নির্দেশ দেওয়া / শেখানো",
+columns:{
+v:["instruct — নির্দেশ দেওয়া"],
+n:["instruction — নির্দেশনা", "instructor — প্রশিক্ষক"],
+adj:["instructive — শিক্ষামূলক"],
+adv:["instructively — শিক্ষামূলকভাবে"]
+}
+},
+{
+base:"Integrate", meaning:"একীভূত করা",
+columns:{
+v:["integrate — একীভূত করা"],
+n:["integration — একীকরণ", "integrity — সততা / অখণ্ডতা"],
+adj:["integrated — সমন্বিত", "integral — অপরিহার্য"],
+adv:["integrally — অবিচ্ছেদ্যভাবে"]
+}
+},
+{
+base:"Interpret", meaning:"ব্যাখ্যা করা",
+columns:{
+v:["interpret — ব্যাখ্যা করা"],
+n:["interpretation — ব্যাখ্যা", "interpreter — দোভাষী"],
+adj:["interpretive — ব্যাখ্যামূলক"],
+adv:["interpretively — ব্যাখ্যামূলকভাবে"]
+}
+},
+{
+base:"Interrupt", meaning:"বাধা দেওয়া",
+columns:{
+v:["interrupt — বাধা দেওয়া"],
+n:["interruption — বাধা / বিঘ্ন"],
+adj:["interruptive — বাধা সৃষ্টিকারী", "interrupted — বিঘ্নিত"],
+adv:["__"]
+}
+},
+{
+base:"Invest", meaning:"বিনিয়োগ করা",
+columns:{
+v:["invest — বিনিয়োগ করা"],
+n:["investment — বিনিয়োগ", "investor — বিনিয়োগকারী"],
+adj:["invested — বিনিয়োগকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Investigate", meaning:"তদন্ত করা",
+columns:{
+v:["investigate — তদন্ত করা"],
+n:["investigation — তদন্ত", "investigator — তদন্তকারী"],
+adj:["investigative — অনুসন্ধানমূলক"],
+adv:["investigatively — অনুসন্ধানমূলকভাবে"]
+}
+},
+{
+base:"Involve", meaning:"জড়িত করা",
+columns:{
+v:["involve — জড়িত করা"],
+n:["involvement — সম্পৃক্ততা"],
+adj:["involved — জড়িত", "involving — সংশ্লিষ্ট"],
+adv:["__"]
+}
+},
+{
+base:"Issue", meaning:"বিষয় / জারি করা",
+columns:{
+v:["issue — জারি করা"],
+n:["issue — বিষয় / সমস্যা", "issuance — জারি করার প্রক্রিয়া"],
+adj:["issued — জারিকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Join", meaning:"যোগ দেওয়া",
+columns:{
+v:["join — যোগ দেওয়া"],
+n:["joining — যোগদান", "joiner — সংযোগকারী"],
+adj:["joint — যৌথ"],
+adv:["jointly — যৌথভাবে"]
+}
+},
+{
+base:"Judge", meaning:"বিচার করা",
+columns:{
+v:["judge — বিচার করা"],
+n:["judge — বিচারক", "judgment — বিচার / রায়"],
+adj:["judgmental — বিচারপ্রবণ", "judicial — বিচারিক"],
+adv:["judgmentally — বিচারপ্রবণভাবে"]
+}
+},
+{
+base:"Justify", meaning:"ন্যায্যতা প্রমাণ করা",
+columns:{
+v:["justify — ন্যায্যতা প্রমাণ করা"],
+n:["justification — ন্যায্যতা / যুক্তি", "justifiability — ন্যায্যতা প্রমাণের যোগ্যতা"],
+adj:["justifiable — ন্যায্যতাযোগ্য", "justified — যুক্তিসংগত"],
+adv:["justifiably — ন্যায্যভাবে"]
+}
+},
+{
+base:"Lack", meaning:"অভাব থাকা",
+columns:{
+v:["lack — অভাব থাকা"],
+n:["lack — অভাব"],
+adj:["lacking — অভাবযুক্ত"],
+adv:["__"]
+}
+},
+{
+base:"Laugh", meaning:"হাসা",
+columns:{
+v:["laugh — হাসা"],
+n:["laughter — হাসি"],
+adj:["laughable — হাস্যকর", "laughing — হাসছে এমন"],
+adv:["laughingly — হাসতে হাসতে"]
+}
+},
+{
+base:"Law", meaning:"আইন",
+columns:{
+v:["__"],
+n:["law — আইন", "lawyer — আইনজীবী"],
+adj:["lawful — আইনসম্মত", "legal — বৈধ"],
+adv:["lawfully — আইনসম্মতভাবে", "legally — আইনগতভাবে"]
+}
+},
+{
+base:"Length", meaning:"দৈর্ঘ্য",
+columns:{
+v:["lengthen — দীর্ঘ করা"],
+n:["length — দৈর্ঘ্য"],
+adj:["lengthy — দীর্ঘ"],
+adv:["lengthily — দীর্ঘভাবে"]
+}
+},
+{
+base:"Limit", meaning:"সীমাবদ্ধ করা",
+columns:{
+v:["limit — সীমাবদ্ধ করা"],
+n:["limit — সীমা", "limitation — সীমাবদ্ধতা"],
+adj:["limited — সীমিত", "limitless — সীমাহীন"],
+adv:["limitlessly — সীমাহীনভাবে"]
+}
+},
+{
+base:"Link", meaning:"সংযুক্ত করা",
+columns:{
+v:["link — সংযুক্ত করা"],
+n:["link — সংযোগ", "linkage — সংযোগব্যবস্থা"],
+adj:["linked — সংযুক্ত"],
+adv:["__"]
+}
+},
+{
+base:"Listen", meaning:"শোনা / মনোযোগ দিয়ে শোনা",
+columns:{
+v:["listen — মনোযোগ দিয়ে শোনা"],
+n:["listener — শ্রোতা", "listening — শ্রবণ"],
+adj:["listening — শোনার জন্য প্রস্তুত"],
+adv:["__"]
+}
+},
+{
+base:"Live", meaning:"বেঁচে থাকা / বাস করা",
+columns:{
+v:["live — বেঁচে থাকা / বাস করা"],
+n:["life — জীবন", "living — জীবিকা / জীবনযাপন"],
+adj:["alive — জীবিত", "living — জীবন্ত"],
+adv:["live — সরাসরি"]
+}
+},
+{
+base:"Load", meaning:"বোঝাই করা",
+columns:{
+v:["load — বোঝাই করা"],
+n:["load — বোঝা", "loader — বোঝাইকারী"],
+adj:["loaded — বোঝাই করা"],
+adv:["__"]
+}
+},
+{
+base:"Locate", meaning:"অবস্থান নির্ণয় করা",
+columns:{
+v:["locate — অবস্থান নির্ণয় করা"],
+n:["location — অবস্থান", "locator — অবস্থান নির্ণায়ক"],
+adj:["located — অবস্থিত"],
+adv:["__"]
+}
+},
+{
+base:"Lose", meaning:"হারানো",
+columns:{
+v:["lose — হারানো"],
+n:["loss — ক্ষতি / হারানো", "loser — পরাজিত ব্যক্তি"],
+adj:["lost — হারানো / পথভ্রষ্ট"],
+adv:["__"]
+}
+},
+{
+base:"Maintain", meaning:"বজায় রাখা",
+columns:{
+v:["maintain — বজায় রাখা"],
+n:["maintenance — রক্ষণাবেক্ষণ"],
+adj:["maintainable — বজায় রাখা সম্ভব"],
+adv:["__"]
+}
+},
+{
+base:"Measure", meaning:"পরিমাপ করা",
+columns:{
+v:["measure — পরিমাপ করা"],
+n:["measurement — পরিমাপ", "measure — পরিমাপের একক"],
+adj:["measurable — পরিমাপযোগ্য", "measured — পরিমিত"],
+adv:["measurably — পরিমাপযোগ্যভাবে"]
+}
+},
+{
+base:"Mention", meaning:"উল্লেখ করা",
+columns:{
+v:["mention — উল্লেখ করা"],
+n:["mention — উল্লেখ"],
+adj:["mentioned — উল্লিখিত"],
+adv:["__"]
+}
+},
+{
+base:"Motivate", meaning:"অনুপ্রাণিত করা",
+columns:{
+v:["motivate — অনুপ্রাণিত করা"],
+n:["motivation — প্রেরণা", "motivator — অনুপ্রেরণাদানকারী"],
+adj:["motivated — অনুপ্রাণিত", "motivational — প্রেরণামূলক"],
+adv:["motivationally — প্রেরণামূলকভাবে"]
+}
+},
+{
+base:"Multiply", meaning:"গুণ করা / বহুগুণে বৃদ্ধি করা",
+columns:{
+v:["multiply — গুণ করা"],
+n:["multiplication — গুণ", "multiplier — গুণক"],
+adj:["multiple — একাধিক", "multiplicative — গুণ-সংক্রান্ত"],
+adv:["multiplicatively — গুণের মাধ্যমে"]
+}
+},
+{
+base:"Obtain", meaning:"অর্জন করা / পাওয়া",
+columns:{
+v:["obtain — অর্জন করা"],
+n:["obtainment — অর্জন"],
+adj:["obtainable — পাওয়া সম্ভব"],
+adv:["__"]
+}
+},
+{
+base:"Occupy", meaning:"দখল করা / অধিকার করা",
+columns:{
+v:["occupy — দখল করা"],
+n:["occupation — পেশা / দখল", "occupant — অধিবাসী"],
+adj:["occupied — ব্যস্ত / দখলকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Offend", meaning:"অপমান করা",
+columns:{
+v:["offend — অপমান করা"],
+n:["offense — অপরাধ / অপমান", "offender — অপরাধী"],
+adj:["offensive — আপত্তিকর", "offended — অপমানিত"],
+adv:["offensively — আপত্তিকরভাবে"]
+}
+},
+{
+base:"Organize", meaning:"সংগঠিত করা",
+columns:{
+v:["organize — সংগঠিত করা"],
+n:["organization — সংগঠন", "organizer — আয়োজক"],
+adj:["organized — সুসংগঠিত", "organizational — সাংগঠনিক"],
+adv:["organizationally — সাংগঠনিকভাবে"]
+}
+},
+{
+base:"Participate", meaning:"অংশগ্রহণ করা",
+columns:{
+v:["participate — অংশগ্রহণ করা"],
+n:["participation — অংশগ্রহণ", "participant — অংশগ্রহণকারী"],
+adj:["participatory — অংশগ্রহণমূলক"],
+adv:["participatively — অংশগ্রহণমূলকভাবে"]
+}
+},
+{
+base:"Pass", meaning:"পাস করা / অতিক্রম করা",
+columns:{
+v:["pass — পাস করা / অতিক্রম করা"],
+n:["pass — ছাড়পত্র", "passage — পথ / অনুচ্ছেদ", "passer — অতিক্রমকারী"],
+adj:["passable — চলাচলযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Patient", meaning:"ধৈর্যশীল",
+columns:{
+v:["__"],
+n:["patience — ধৈর্য", "patient — রোগী"],
+adj:["patient — ধৈর্যশীল"],
+adv:["patiently — ধৈর্যের সঙ্গে"]
+}
+},
+{
+base:"Pay", meaning:"পরিশোধ করা",
+columns:{
+v:["pay — পরিশোধ করা"],
+n:["payment — পরিশোধ", "payer — পরিশোধকারী"],
+adj:["payable — পরিশোধযোগ্য", "paid — পরিশোধিত"],
+adv:["__"]
+}
+},
+{
+base:"Peace", meaning:"শান্তি",
+columns:{
+v:["pacify — শান্ত করা"],
+n:["peace — শান্তি", "peacefulness — শান্তিপূর্ণ অবস্থা"],
+adj:["peaceful — শান্তিপূর্ণ"],
+adv:["peacefully — শান্তিপূর্ণভাবে"]
+}
+},
+{
+base:"Persuade", meaning:"রাজি করানো",
+columns:{
+v:["persuade — রাজি করানো"],
+n:["persuasion — প্ররোচনা / রাজি করানো", "persuasiveness — প্রভাবিত করার ক্ষমতা"],
+adj:["persuasive — প্রভাবিত করতে সক্ষম"],
+adv:["persuasively — প্রভাব বিস্তার করে"]
+}
+},
+{
+base:"Plan", meaning:"পরিকল্পনা করা",
+columns:{
+v:["plan — পরিকল্পনা করা"],
+n:["plan — পরিকল্পনা", "planner — পরিকল্পনাকারী", "planning — পরিকল্পনা প্রণয়ন"],
+adj:["planned — পরিকল্পিত", "planful — পরিকল্পনামাফিক"],
+adv:["__"]
+}
+},
+{
+base:"Play", meaning:"খেলা / অভিনয় করা",
+columns:{
+v:["play — খেলা / অভিনয় করা"],
+n:["play — খেলা / নাটক", "player — খেলোয়াড়", "playfulness — কৌতুকপ্রিয়তা"],
+adj:["playful — কৌতুকপ্রিয়", "playable — খেলার উপযোগী"],
+adv:["playfully — কৌতুকপূর্ণভাবে"]
+}
+},
+{
+base:"Pollute", meaning:"দূষিত করা",
+columns:{
+v:["pollute — দূষিত করা"],
+n:["pollution — দূষণ", "pollutant — দূষক"],
+adj:["polluted — দূষিত", "polluting — দূষণকারী"],
+adv:["__"]
+}
+},
+{
+base:"Popular", meaning:"জনপ্রিয়",
+columns:{
+v:["popularize — জনপ্রিয় করে তোলা"],
+n:["popularity — জনপ্রিয়তা"],
+adj:["popular — জনপ্রিয়"],
+adv:["popularly — জনপ্রিয়ভাবে"]
+}
+},
+{
+base:"Populate", meaning:"জনবসতি গড়ে তোলা",
+columns:{
+v:["populate — জনবসতি গড়ে তোলা"],
+n:["population — জনসংখ্যা", "populace — সাধারণ জনগণ"],
+adj:["populated — জনবসতিপূর্ণ", "populous — জনবহুল"],
+adv:["__"]
+}
+},
+{
+base:"Possess", meaning:"অধিকার করা / থাকা",
+columns:{
+v:["possess — অধিকার করা"],
+n:["possession — অধিকার / সম্পত্তি", "possessor — অধিকারী"],
+adj:["possessive — অধিকারবোধসম্পন্ন", "possessed — অধিকৃত"],
+adv:["possessively — অধিকারবোধ নিয়ে"]
+}
+},
+{
+base:"Post", meaning:"পোস্ট করা / প্রেরণ করা",
+columns:{
+v:["post — পোস্ট করা / ডাকযোগে পাঠানো"],
+n:["post — পদ / ডাক", "posting — পোস্ট করা"],
+adj:["postal — ডাক-সংক্রান্ত", "posted — পোস্ট করা হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Practice", meaning:"অনুশীলন করা",
+columns:{
+v:["practice — অনুশীলন করা"],
+n:["practice — অনুশীলন", "practitioner — পেশাজীবী"],
+adj:["practical — ব্যবহারিক", "practiced — দক্ষ"],
+adv:["practically — কার্যত / ব্যবহারিকভাবে"]
+}
+},
+{
+base:"Praise", meaning:"প্রশংসা করা",
+columns:{
+v:["praise — প্রশংসা করা"],
+n:["praise — প্রশংসা", "praiser — প্রশংসাকারী"],
+adj:["praiseworthy — প্রশংসনীয়", "praised — প্রশংসিত"],
+adv:["__"]
+}
+},
+{
+base:"Pray", meaning:"প্রার্থনা করা",
+columns:{
+v:["pray — প্রার্থনা করা"],
+n:["prayer — প্রার্থনা / প্রার্থনাকারী"],
+adj:["prayerful — প্রার্থনাপূর্ণ"],
+adv:["prayerfully — প্রার্থনাপূর্ণভাবে"]
+}
+},
+{
+base:"Predict", meaning:"পূর্বাভাস দেওয়া",
+columns:{
+v:["predict — পূর্বাভাস দেওয়া"],
+n:["prediction — পূর্বাভাস", "predictor — পূর্বাভাসদাতা"],
+adj:["predictable — অনুমানযোগ্য", "predictive — পূর্বাভাসমূলক"],
+adv:["predictably — অনুমানযোগ্যভাবে"]
+}
+},
+{
+base:"Press", meaning:"চাপ দেওয়া",
+columns:{
+v:["press — চাপ দেওয়া"],
+n:["pressure — চাপ", "press — সংবাদমাধ্যম"],
+adj:["pressing — জরুরি", "pressed — চাপযুক্ত"],
+adv:["pressingly — জরুরিভাবে"]
+}
+},
+{
+base:"Pretend", meaning:"ভান করা",
+columns:{
+v:["pretend — ভান করা"],
+n:["pretence — ভান / ছলনা"],
+adj:["pretended — কাল্পনিক / ভান করা"],
+adv:["pretendedly — ভান করে"]
+}
+},
+{
+base:"Price", meaning:"দাম নির্ধারণ করা",
+columns:{
+v:["price — দাম নির্ধারণ করা"],
+n:["price — দাম", "pricing — মূল্য নির্ধারণ"],
+adj:["priceless — অমূল্য", "pricey — দামি"],
+adv:["pricelessly — অমূল্যভাবে"]
+}
+},
+{
+base:"Print", meaning:"মুদ্রণ করা",
+columns:{
+v:["print — মুদ্রণ করা"],
+n:["print — মুদ্রণ", "printer — মুদ্রণযন্ত্র / মুদ্রণকারী", "printing — মুদ্রণকাজ"],
+adj:["printed — মুদ্রিত", "printable — মুদ্রণযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Prison", meaning:"কারাগার",
+columns:{
+v:["imprison — কারাবন্দি করা"],
+n:["prison — কারাগার", "prisoner — বন্দি", "imprisonment — কারাবাস"],
+adj:["imprisoned — কারাবন্দি"],
+adv:["__"]
+}
+},
+{
+base:"Private", meaning:"ব্যক্তিগত / গোপন",
+columns:{
+v:["privatize — বেসরকারি করা"],
+n:["privacy — গোপনীয়তা", "privatization — বেসরকারীকরণ"],
+adj:["private — ব্যক্তিগত", "privatized — বেসরকারি করা হয়েছে এমন"],
+adv:["privately — ব্যক্তিগতভাবে"]
+}
+},
+{
+base:"Privilege", meaning:"বিশেষ অধিকার",
+columns:{
+v:["privilege — বিশেষ অধিকার দেওয়া"],
+n:["privilege — বিশেষ অধিকার", "privilege — সুযোগ-সুবিধা"],
+adj:["privileged — বিশেষ সুবিধাপ্রাপ্ত"],
+adv:["privilegedly — বিশেষ সুবিধাপ্রাপ্তভাবে"]
+}
+},
+{
+base:"Prize", meaning:"পুরস্কার",
+columns:{
+v:["prize — অত্যন্ত মূল্যবান মনে করা"],
+n:["prize — পুরস্কার", "prizewinner — পুরস্কারজয়ী"],
+adj:["prized — মূল্যবান / সমাদৃত", "prize-winning — পুরস্কারপ্রাপ্ত"],
+adv:["__"]
+}
+},
+{
+base:"Process", meaning:"প্রক্রিয়াকরণ করা",
+columns:{
+v:["process — প্রক্রিয়াকরণ করা"],
+n:["process — প্রক্রিয়া", "processing — প্রক্রিয়াকরণ"],
+adj:["processed — প্রক্রিয়াজাত", "procedural — পদ্ধতিগত"],
+adv:["procedurally — পদ্ধতিগতভাবে"]
+}
+},
+{
+base:"Profit", meaning:"লাভ করা",
+columns:{
+v:["profit — লাভ করা"],
+n:["profit — লাভ", "profitability — লাভজনকতা"],
+adj:["profitable — লাভজনক", "profit-making — লাভদায়ক"],
+adv:["profitably — লাভজনকভাবে"]
+}
+},
+{
+base:"Program", meaning:"কর্মসূচি / প্রোগ্রাম",
+columns:{
+v:["program — প্রোগ্রাম তৈরি করা"],
+n:["program — কর্মসূচি", "programmer — প্রোগ্রামার", "programming — প্রোগ্রামিং"],
+adj:["programmable — প্রোগ্রামযোগ্য", "programmed — প্রোগ্রাম করা"],
+adv:["__"]
+}
+},
+{
+base:"Progress", meaning:"অগ্রগতি করা",
+columns:{
+v:["progress — অগ্রসর হওয়া"],
+n:["progress — অগ্রগতি", "progression — ক্রমবিকাশ"],
+adj:["progressive — প্রগতিশীল"],
+adv:["progressively — ক্রমান্বয়ে"]
+}
+},
+{
+base:"Prohibit", meaning:"নিষিদ্ধ করা",
+columns:{
+v:["prohibit — নিষিদ্ধ করা"],
+n:["prohibition — নিষেধাজ্ঞা", "prohibitionist — নিষেধাজ্ঞার সমর্থক"],
+adj:["prohibited — নিষিদ্ধ", "prohibitive — বাধাসৃষ্টিকারী"],
+adv:["prohibitively — অতিরিক্ত ব্যয়বহুলভাবে"]
+}
+},
+{
+base:"Promise", meaning:"প্রতিশ্রুতি দেওয়া",
+columns:{
+v:["promise — প্রতিশ্রুতি দেওয়া"],
+n:["promise — প্রতিশ্রুতি", "promiser — প্রতিশ্রুতিদাতা"],
+adj:["promising — সম্ভাবনাময়"],
+adv:["promisingly — সম্ভাবনাময়ভাবে"]
+}
+},
+{
+base:"Promote", meaning:"উন্নীত করা / প্রচার করা",
+columns:{
+v:["promote — উন্নীত করা / প্রচার করা"],
+n:["promotion — পদোন্নতি / প্রচার", "promoter — প্রচারক"],
+adj:["promotional — প্রচারমূলক", "promoted — উন্নীত"],
+adv:["promotionally — প্রচারমূলকভাবে"]
+}
+},
+{
+base:"Pronounce", meaning:"উচ্চারণ করা",
+columns:{
+v:["pronounce — উচ্চারণ করা"],
+n:["pronunciation — উচ্চারণ", "pronouncement — ঘোষণা"],
+adj:["pronounceable — উচ্চারণযোগ্য", "pronounced — সুস্পষ্ট"],
+adv:["__"]
+}
+},
+{
+base:"Propose", meaning:"প্রস্তাব করা",
+columns:{
+v:["propose — প্রস্তাব করা"],
+n:["proposal — প্রস্তাব", "proposer — প্রস্তাবকারী"],
+adj:["proposed — প্রস্তাবিত", "propositional — প্রস্তাবনামূলক"],
+adv:["__"]
+}
+},
+{
+base:"Prove", meaning:"প্রমাণ করা",
+columns:{
+v:["prove — প্রমাণ করা"],
+n:["proof — প্রমাণ", "prover — প্রমাণকারী"],
+adj:["provable — প্রমাণযোগ্য", "proven — প্রমাণিত"],
+adv:["provably — প্রমাণযোগ্যভাবে"]
+}
+},
+{
+base:"Publish", meaning:"প্রকাশ করা",
+columns:{
+v:["publish — প্রকাশ করা"],
+n:["publication — প্রকাশনা", "publisher — প্রকাশক"],
+adj:["published — প্রকাশিত", "publishable — প্রকাশযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Punish", meaning:"শাস্তি দেওয়া",
+columns:{
+v:["punish — শাস্তি দেওয়া"],
+n:["punishment — শাস্তি", "punisher — শাস্তিদাতা"],
+adj:["punishable — শাস্তিযোগ্য", "punitive — শাস্তিমূলক"],
+adv:["punitively — শাস্তিমূলকভাবে"]
+}
+},
+{
+base:"Purchase", meaning:"ক্রয় করা",
+columns:{
+v:["purchase — ক্রয় করা"],
+n:["purchase — ক্রয়", "purchaser — ক্রেতা"],
+adj:["purchased — ক্রয়কৃত", "purchasable — ক্রয়যোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Pursue", meaning:"অনুসরণ করা",
+columns:{
+v:["pursue — অনুসরণ করা"],
+n:["pursuit — অনুসরণ / সাধনা", "pursuer — অনুসরণকারী"],
+adj:["pursuant — অনুসারী / অনুযায়ী"],
+adv:["__"]
+}
+},
+{
+base:"Qualify", meaning:"যোগ্যতা অর্জন করা",
+columns:{
+v:["qualify — যোগ্যতা অর্জন করা"],
+n:["qualification — যোগ্যতা", "qualifier — যোগ্যতাসূচক বিষয়"],
+adj:["qualified — যোগ্য", "qualifying — যোগ্যতা নির্ধারণকারী"],
+adv:["qualifiably — যোগ্যতার ভিত্তিতে"]
+}
+},
+{
+base:"Quality", meaning:"গুণমান",
+columns:{
+v:["qualify — যোগ্য করে তোলা"],
+n:["quality — গুণমান", "qualification — যোগ্যতা"],
+adj:["qualitative — গুণগত"],
+adv:["qualitatively — গুণগতভাবে"]
+}
+},
+{
+base:"Quantity", meaning:"পরিমাণ",
+columns:{
+v:["quantify — পরিমাণ নির্ধারণ করা"],
+n:["quantity — পরিমাণ", "quantification — পরিমাণ নির্ধারণ"],
+adj:["quantitative — পরিমাণগত"],
+adv:["quantitatively — পরিমাণগতভাবে"]
+}
+},
+{
+base:"Question", meaning:"প্রশ্ন করা",
+columns:{
+v:["question — প্রশ্ন করা"],
+n:["question — প্রশ্ন", "questioner — প্রশ্নকারী", "questioning — জিজ্ঞাসাবাদ"],
+adj:["questionable — সন্দেহজনক", "questioning — অনুসন্ধানী"],
+adv:["questionably — সন্দেহজনকভাবে"]
+}
+},
+{
+base:"Race", meaning:"দৌড় / প্রতিযোগিতা",
+columns:{
+v:["race — দৌড়ানো / প্রতিযোগিতা করা"],
+n:["race — দৌড় / জাতি", "racer — প্রতিযোগী"],
+adj:["racial — জাতিগত", "racing — দৌড়-সংক্রান্ত"],
+adv:["racially — জাতিগতভাবে"]
+}
+},
+{
+base:"Rain", meaning:"বৃষ্টি হওয়া",
+columns:{
+v:["rain — বৃষ্টি হওয়া"],
+n:["rain — বৃষ্টি", "rainfall — বৃষ্টিপাত"],
+adj:["rainy — বৃষ্টিময়", "rainless — বৃষ্টিহীন"],
+adv:["__"]
+}
+},
+{
+base:"Reach", meaning:"পৌঁছানো",
+columns:{
+v:["reach — পৌঁছানো"],
+n:["reach — নাগাল / পরিসর", "reachability — পৌঁছানোর সক্ষমতা"],
+adj:["reachable — নাগালের মধ্যে"],
+adv:["__"]
+}
+},
+{
+base:"React", meaning:"প্রতিক্রিয়া দেখানো",
+columns:{
+v:["react — প্রতিক্রিয়া দেখানো"],
+n:["reaction — প্রতিক্রিয়া", "reactor — প্রতিক্রিয়াকারী"],
+adj:["reactive — প্রতিক্রিয়াশীল", "reactionary — প্রতিক্রিয়াশীল / রক্ষণশীল"],
+adv:["reactively — প্রতিক্রিয়াশীলভাবে"]
+}
+},
+{
+base:"Recover", meaning:"সেরে ওঠা / পুনরুদ্ধার করা",
+columns:{
+v:["recover — সেরে ওঠা / পুনরুদ্ধার করা"],
+n:["recovery — পুনরুদ্ধার / আরোগ্য"],
+adj:["recoverable — পুনরুদ্ধারযোগ্য", "recovered — পুনরুদ্ধারকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Recycle", meaning:"পুনর্ব্যবহার করা",
+columns:{
+v:["recycle — পুনর্ব্যবহার করা"],
+n:["recycling — পুনর্ব্যবহার", "recyclability — পুনর্ব্যবহারযোগ্যতা"],
+adj:["recyclable — পুনর্ব্যবহারযোগ্য", "recycled — পুনর্ব্যবহৃত"],
+adv:["__"]
+}
+},
+{
+base:"Reflect", meaning:"প্রতিফলিত করা / চিন্তা করা",
+columns:{
+v:["reflect — প্রতিফলিত করা / চিন্তা করা"],
+n:["reflection — প্রতিফলন / চিন্তাভাবনা", "reflector — প্রতিফলক"],
+adj:["reflective — চিন্তাশীল / প্রতিফলক"],
+adv:["reflectively — চিন্তাশীলভাবে"]
+}
+},
+{
+base:"Regret", meaning:"অনুতপ্ত হওয়া",
+columns:{
+v:["regret — অনুতপ্ত হওয়া"],
+n:["regret — অনুশোচনা"],
+adj:["regretful — অনুতপ্ত", "regrettable — দুঃখজনক"],
+adv:["regretfully — অনুতপ্তভাবে", "regrettably — দুঃখজনকভাবে"]
+}
+},
+{
+base:"Reject", meaning:"প্রত্যাখ্যান করা",
+columns:{
+v:["reject — প্রত্যাখ্যান করা"],
+n:["rejection — প্রত্যাখ্যান", "reject — বাতিল পণ্য"],
+adj:["rejected — প্রত্যাখ্যাত", "rejectable — প্রত্যাখ্যানযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Release", meaning:"মুক্ত করা / প্রকাশ করা",
+columns:{
+v:["release — মুক্ত করা / প্রকাশ করা"],
+n:["release — মুক্তি / প্রকাশনা", "releasee — যার কাছে কিছু মুক্ত করা হয়"],
+adj:["released — মুক্ত / প্রকাশিত", "releasable — মুক্ত করা সম্ভব"],
+adv:["__"]
+}
+},
+{
+base:"Relieve", meaning:"স্বস্তি দেওয়া",
+columns:{
+v:["relieve — স্বস্তি দেওয়া"],
+n:["relief — স্বস্তি / উপশম", "reliever — স্বস্তিদানকারী"],
+adj:["relieved — স্বস্তি পাওয়া", "relieving — স্বস্তিদায়ক"],
+adv:["relievedly — স্বস্তির সঙ্গে"]
+}
+},
+{
+base:"Rely", meaning:"নির্ভর করা",
+columns:{
+v:["rely — নির্ভর করা"],
+n:["reliance — নির্ভরতা", "reliability — নির্ভরযোগ্যতা"],
+adj:["reliable — নির্ভরযোগ্য", "reliant — নির্ভরশীল"],
+adv:["reliably — নির্ভরযোগ্যভাবে"]
+}
+},
+{
+base:"Remain", meaning:"থেকে যাওয়া",
+columns:{
+v:["remain — থেকে যাওয়া"],
+n:["remainder — অবশিষ্ট অংশ", "remains — অবশিষ্টাংশ"],
+adj:["remaining — অবশিষ্ট", "remainder — অবশিষ্ট"],
+adv:["__"]
+}
+},
+{
+base:"Remind", meaning:"মনে করিয়ে দেওয়া",
+columns:{
+v:["remind — মনে করিয়ে দেওয়া"],
+n:["reminder — স্মারক / মনে করিয়ে দেওয়ার বিষয়"],
+adj:["reminded — স্মরণ করিয়ে দেওয়া হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Remove", meaning:"সরিয়ে ফেলা",
+columns:{
+v:["remove — সরিয়ে ফেলা"],
+n:["removal — অপসারণ", "remover — অপসারণকারী"],
+adj:["removable — অপসারণযোগ্য", "removed — সরানো হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Repair", meaning:"মেরামত করা",
+columns:{
+v:["repair — মেরামত করা"],
+n:["repair — মেরামত", "repairer — মেরামতকারী"],
+adj:["repairable — মেরামতযোগ্য", "repaired — মেরামতকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Repeat", meaning:"পুনরাবৃত্তি করা",
+columns:{
+v:["repeat — পুনরাবৃত্তি করা"],
+n:["repetition — পুনরাবৃত্তি", "repeat — পুনরাবৃত্ত ঘটনা"],
+adj:["repeated — বারবার করা", "repetitive — পুনরাবৃত্তিমূলক"],
+adv:["repeatedly — বারবার"]
+}
+},
+{
+base:"Replace", meaning:"প্রতিস্থাপন করা",
+columns:{
+v:["replace — প্রতিস্থাপন করা"],
+n:["replacement — প্রতিস্থাপন", "replacement — বিকল্প"],
+adj:["replaceable — প্রতিস্থাপনযোগ্য", "replaced — প্রতিস্থাপিত"],
+adv:["__"]
+}
+},
+{
+base:"Represent", meaning:"প্রতিনিধিত্ব করা",
+columns:{
+v:["represent — প্রতিনিধিত্ব করা"],
+n:["representation — প্রতিনিধিত্ব / উপস্থাপনা", "representative — প্রতিনিধি"],
+adj:["representative — প্রতিনিধিত্বমূলক"],
+adv:["representatively — প্রতিনিধিত্বমূলকভাবে"]
+}
+},
+{
+base:"Require", meaning:"প্রয়োজন হওয়া",
+columns:{
+v:["require — প্রয়োজন হওয়া"],
+n:["requirement — প্রয়োজনীয়তা / শর্ত"],
+adj:["required — প্রয়োজনীয়", "requisite — আবশ্যক"],
+adv:["necessarily — আবশ্যিকভাবে"]
+}
+},
+{
+base:"Rescue", meaning:"উদ্ধার করা",
+columns:{
+v:["rescue — উদ্ধার করা"],
+n:["rescue — উদ্ধার", "rescuer — উদ্ধারকারী"],
+adj:["rescuable — উদ্ধারযোগ্য", "rescued — উদ্ধারকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Research", meaning:"গবেষণা করা",
+columns:{
+v:["research — গবেষণা করা"],
+n:["research — গবেষণা", "researcher — গবেষক"],
+adj:["research-based — গবেষণাভিত্তিক"],
+adv:["__"]
+}
+},
+{
+base:"Reserve", meaning:"সংরক্ষণ করা",
+columns:{
+v:["reserve — সংরক্ষণ করা"],
+n:["reservation — সংরক্ষণ / আগাম বুকিং", "reserve — সংরক্ষিত অংশ"],
+adj:["reserved — সংরক্ষিত / সংযত", "reservable — সংরক্ষণযোগ্য"],
+adv:["reservedly — সংযতভাবে"]
+}
+},
+{
+base:"Resist", meaning:"প্রতিরোধ করা",
+columns:{
+v:["resist — প্রতিরোধ করা"],
+n:["resistance — প্রতিরোধ", "resister — প্রতিরোধকারী"],
+adj:["resistant — প্রতিরোধী", "resistible — প্রতিরোধ করা সম্ভব"],
+adv:["resistantly — প্রতিরোধীভাবে"]
+}
+},
+{
+base:"Resolve", meaning:"সমাধান করা / দৃঢ় সিদ্ধান্ত নেওয়া",
+columns:{
+v:["resolve — সমাধান করা"],
+n:["resolution — সমাধান / সিদ্ধান্ত", "resolver — সমাধানকারী"],
+adj:["resolvable — সমাধানযোগ্য", "resolved — সমাধানকৃত / দৃঢ়প্রতিজ্ঞ"],
+adv:["resolutely — দৃঢ়ভাবে"]
+}
+},
+{
+base:"Respect", meaning:"সম্মান করা",
+columns:{
+v:["respect — সম্মান করা"],
+n:["respect — সম্মান", "respectfulness — শ্রদ্ধাশীলতা"],
+adj:["respectful — শ্রদ্ধাশীল", "respectable — সম্মানযোগ্য"],
+adv:["respectfully — শ্রদ্ধার সঙ্গে"]
+}
+},
+{
+base:"Rest", meaning:"বিশ্রাম নেওয়া",
+columns:{
+v:["rest — বিশ্রাম নেওয়া"],
+n:["rest — বিশ্রাম", "restfulness — প্রশান্তি"],
+adj:["restful — আরামদায়ক", "restless — অস্থির"],
+adv:["restfully — আরামদায়কভাবে", "restlessly — অস্থিরভাবে"]
+}
+},
+{
+base:"Restore", meaning:"পুনরুদ্ধার করা",
+columns:{
+v:["restore — পুনরুদ্ধার করা"],
+n:["restoration — পুনরুদ্ধার", "restorer — পুনরুদ্ধারকারী"],
+adj:["restorative — পুনরুদ্ধারকারী", "restored — পুনরুদ্ধারকৃত"],
+adv:["restoratively — পুনরুদ্ধারমূলকভাবে"]
+}
+},
+{
+base:"Retire", meaning:"অবসর নেওয়া",
+columns:{
+v:["retire — অবসর নেওয়া"],
+n:["retirement — অবসর", "retiree — অবসরপ্রাপ্ত ব্যক্তি"],
+adj:["retired — অবসরপ্রাপ্ত", "retiring — অবসর নিতে যাচ্ছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Return", meaning:"ফিরে আসা / ফেরত দেওয়া",
+columns:{
+v:["return — ফিরে আসা / ফেরত দেওয়া"],
+n:["return — প্রত্যাবর্তন / ফেরত", "returnee — ফিরে আসা ব্যক্তি"],
+adj:["returnable — ফেরতযোগ্য", "returned — ফেরত দেওয়া হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Reveal", meaning:"প্রকাশ করা",
+columns:{
+v:["reveal — প্রকাশ করা"],
+n:["revelation — প্রকাশ / উদ্ঘাটন", "revealer — প্রকাশকারী"],
+adj:["revealing — তথ্য প্রকাশ করে এমন", "revealed — প্রকাশিত"],
+adv:["revealingly — প্রকাশকভাবে"]
+}
+},
+{
+base:"Review", meaning:"পর্যালোচনা করা",
+columns:{
+v:["review — পর্যালোচনা করা"],
+n:["review — পর্যালোচনা / সমালোচনা", "reviewer — পর্যালোচক"],
+adj:["reviewable — পর্যালোচনাযোগ্য", "reviewed — পর্যালোচিত"],
+adv:["__"]
+}
+},
+{
+base:"Revise", meaning:"সংশোধন করা",
+columns:{
+v:["revise — সংশোধন করা"],
+n:["revision — সংশোধন / পুনরালোচনা", "reviser — সংশোধনকারী"],
+adj:["revised — সংশোধিত", "revisable — সংশোধনযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Reward", meaning:"পুরস্কৃত করা",
+columns:{
+v:["reward — পুরস্কৃত করা"],
+n:["reward — পুরস্কার", "rewarder — পুরস্কারদাতা"],
+adj:["rewarding — ফলপ্রসূ / তৃপ্তিদায়ক", "rewarded — পুরস্কৃত"],
+adv:["rewardingly — তৃপ্তিদায়কভাবে"]
+}
+},
+{
+base:"Risk", meaning:"ঝুঁকি নেওয়া",
+columns:{
+v:["risk — ঝুঁকি নেওয়া"],
+n:["risk — ঝুঁকি", "riskiness — ঝুঁকিপূর্ণতা"],
+adj:["risky — ঝুঁকিপূর্ণ", "risk-free — ঝুঁকিমুক্ত"],
+adv:["riskily — ঝুঁকিপূর্ণভাবে"]
+}
+},
+{
+base:"Rule", meaning:"শাসন করা / নিয়ম",
+columns:{
+v:["rule — শাসন করা"],
+n:["rule — নিয়ম / শাসন", "ruler — শাসক / পরিমাপক"],
+adj:["ruling — শাসনকারী / প্রচলিত"],
+adv:["routinely — নিয়মিতভাবে"]
+}
+},
+{
+base:"Rural", meaning:"গ্রামীণ",
+columns:{
+v:["__"],
+n:["rurality — গ্রামীণ বৈশিষ্ট্য"],
+adj:["rural — গ্রামীণ"],
+adv:["rurally — গ্রামীণভাবে"]
+}
+},
+{
+base:"Safe", meaning:"নিরাপদ",
+columns:{
+v:["safeguard — সুরক্ষা দেওয়া"],
+n:["safety — নিরাপত্তা", "safeguard — সুরক্ষাব্যবস্থা"],
+adj:["safe — নিরাপদ", "safeless — নিরাপত্তাহীন"],
+adv:["safely — নিরাপদে"]
+}
+},
+{
+base:"Save", meaning:"রক্ষা করা / সঞ্চয় করা",
+columns:{
+v:["save — রক্ষা করা / সঞ্চয় করা"],
+n:["savings — সঞ্চয়", "saver — সঞ্চয়কারী"],
+adj:["saved — সংরক্ষিত", "saving — সাশ্রয়ী"],
+adv:["__"]
+}
+},
+{
+base:"Science", meaning:"বিজ্ঞান",
+columns:{
+v:["__"],
+n:["science — বিজ্ঞান", "scientist — বিজ্ঞানী"],
+adj:["scientific — বৈজ্ঞানিক"],
+adv:["scientifically — বৈজ্ঞানিকভাবে"]
+}
+},
+{
+base:"Search", meaning:"খোঁজা / অনুসন্ধান করা",
+columns:{
+v:["search — খোঁজা / অনুসন্ধান করা"],
+n:["search — অনুসন্ধান", "searcher — অনুসন্ধানকারী"],
+adj:["searchable — অনুসন্ধানযোগ্য", "searched — অনুসন্ধান করা হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Separate", meaning:"আলাদা করা",
+columns:{
+v:["separate — আলাদা করা"],
+n:["separation — পৃথকীকরণ", "separateness — স্বতন্ত্রতা"],
+adj:["separate — পৃথক", "separable — পৃথক করা সম্ভব"],
+adv:["separately — আলাদাভাবে"]
+}
+},
+{
+base:"Serve", meaning:"সেবা করা / পরিবেশন করা",
+columns:{
+v:["serve — সেবা করা / পরিবেশন করা"],
+n:["service — সেবা", "server — সেবাদানকারী / সার্ভার", "servant — পরিচারক"],
+adj:["serviceable — ব্যবহারযোগ্য", "serving — পরিবেশনরত"],
+adv:["serviceably — ব্যবহারযোগ্যভাবে"]
+}
+},
+{
+base:"Settle", meaning:"মীমাংসা করা / বসতি স্থাপন করা",
+columns:{
+v:["settle — মীমাংসা করা / বসতি স্থাপন করা"],
+n:["settlement — মীমাংসা / বসতি", "settler — বসতি স্থাপনকারী"],
+adj:["settled — স্থিতিশীল / মীমাংসিত", "settled — স্থায়ী"],
+adv:["__"]
+}
+},
+{
+base:"Shame", meaning:"লজ্জা দেওয়া",
+columns:{
+v:["shame — লজ্জা দেওয়া"],
+n:["shame — লজ্জা", "shamefulness — লজ্জাজনক অবস্থা"],
+adj:["shameful — লজ্জাজনক", "shameless — নির্লজ্জ"],
+adv:["shamefully — লজ্জাজনকভাবে", "shamelessly — নির্লজ্জভাবে"]
+}
+},
+{
+base:"Share", meaning:"ভাগ করা",
+columns:{
+v:["share — ভাগ করা"],
+n:["share — অংশ / ভাগ", "shareholder — শেয়ারহোল্ডার", "sharing — ভাগাভাগি"],
+adj:["shareable — ভাগ করে নেওয়ার উপযোগী", "shared — ভাগ করা"],
+adv:["__"]
+}
+},
+{
+base:"Shine", meaning:"জ্বলা / চকচক করা",
+columns:{
+v:["shine — জ্বলা / চকচক করা"],
+n:["shine — দীপ্তি", "shiner — চকচকে বস্তু"],
+adj:["shiny — চকচকে", "shining — উজ্জ্বল"],
+adv:["shiningly — উজ্জ্বলভাবে"]
+}
+},
+{
+base:"Short", meaning:"ছোট / সংক্ষিপ্ত",
+columns:{
+v:["shorten — সংক্ষিপ্ত করা"],
+n:["shortness — স্বল্পতা", "shortening — সংক্ষিপ্তকরণ"],
+adj:["short — ছোট / সংক্ষিপ্ত"],
+adv:["shortly — শিগগিরই / সংক্ষেপে"]
+}
+},
+{
+base:"Sign", meaning:"স্বাক্ষর করা / চিহ্ন",
+columns:{
+v:["sign — স্বাক্ষর করা"],
+n:["sign — চিহ্ন / সংকেত", "signature — স্বাক্ষর", "signer — স্বাক্ষরকারী"],
+adj:["significant — গুরুত্বপূর্ণ", "signed — স্বাক্ষরিত"],
+adv:["significantly — উল্লেখযোগ্যভাবে"]
+}
+},
+{
+base:"Sleep", meaning:"ঘুমানো",
+columns:{
+v:["sleep — ঘুমানো"],
+n:["sleep — ঘুম", "sleeper — ঘুমন্ত ব্যক্তি"],
+adj:["sleepy — ঘুমঘুম", "sleepless — নিদ্রাহীন", "sleeping — ঘুমন্ত"],
+adv:["sleepily — ঘুমঘুমভাবে"]
+}
+},
+{
+base:"Solve", meaning:"সমাধান করা",
+columns:{
+v:["solve — সমাধান করা"],
+n:["solution — সমাধান", "solver — সমাধানকারী"],
+adj:["solvable — সমাধানযোগ্য", "solved — সমাধানকৃত"],
+adv:["__"]
+}
+},
+{
+base:"Special", meaning:"বিশেষ",
+columns:{
+v:["specialize — বিশেষজ্ঞ হওয়া"],
+n:["specialty — বিশেষত্ব / বিশেষ দক্ষতা", "specialization — বিশেষায়ন"],
+adj:["special — বিশেষ", "specialized — বিশেষায়িত"],
+adv:["specially — বিশেষভাবে"]
+}
+},
+{
+base:"Strength", meaning:"শক্তি",
+columns:{
+v:["strengthen — শক্তিশালী করা"],
+n:["strength — শক্তি", "strengthening — শক্তিশালীকরণ"],
+adj:["strong — শক্তিশালী"],
+adv:["strongly — দৃঢ়ভাবে / শক্তিশালীভাবে"]
+}
+},
+{
+base:"Stress", meaning:"চাপ দেওয়া / গুরুত্ব দেওয়া",
+columns:{
+v:["stress — চাপ দেওয়া / গুরুত্ব দেওয়া"],
+n:["stress — মানসিক চাপ / গুরুত্ব", "stressor — চাপ সৃষ্টিকারী বিষয়"],
+adj:["stressful — চাপপূর্ণ", "stressed — চাপে থাকা"],
+adv:["stressfully — চাপপূর্ণভাবে"]
+}
+},
+{
+base:"Study", meaning:"পড়াশোনা করা",
+columns:{
+v:["study — পড়াশোনা করা"],
+n:["study — অধ্যয়ন / গবেষণা", "student — শিক্ষার্থী"],
+adj:["studious — অধ্যয়নশীল", "studied — সুচিন্তিত"],
+adv:["studiously — মনোযোগ দিয়ে অধ্যয়ন করে"]
+}
+},
+{
+base:"Surprise", meaning:"অবাক করা",
+columns:{
+v:["surprise — অবাক করা"],
+n:["surprise — বিস্ময়", "surprise — আকস্মিক ঘটনা"],
+adj:["surprised — অবাক", "surprising — বিস্ময়কর"],
+adv:["surprisingly — আশ্চর্যজনকভাবে"]
+}
+},
+{
+base:"Operate", meaning:"পরিচালনা করা",
+columns:{
+v:["operate — পরিচালনা করা"],
+n:["operation — কার্যক্রম / পরিচালনা", "operator — পরিচালনাকারী"],
+adj:["operational — কার্যকরী", "operative — কার্যকর"],
+adv:["operationally — কার্যক্রমগতভাবে"]
+}
+},
+{
+base:"Oppose", meaning:"বিরোধিতা করা",
+columns:{
+v:["oppose — বিরোধিতা করা"],
+n:["opposition — বিরোধিতা / বিরোধী দল", "opponent — প্রতিপক্ষ"],
+adj:["opposed — বিরোধী", "opposing — বিরোধিতাকারী"],
+adv:["opposingly — বিরোধিতার ভঙ্গিতে"]
+}
+},
+{
+base:"Organ", meaning:"অঙ্গ",
+columns:{
+v:["organize — সংগঠিত করা"],
+n:["organ — অঙ্গ", "organism — জীব / জীবদেহ"],
+adj:["organic — জৈব", "organismic — জীবদেহ-সংক্রান্ত"],
+adv:["organically — প্রাকৃতিকভাবে / জৈবিকভাবে"]
+}
+},
+{
+base:"Original", meaning:"মূল / আসল",
+columns:{
+v:["originate — উদ্ভব হওয়া"],
+n:["origin — উৎস / উৎপত্তি", "originality — মৌলিকতা"],
+adj:["original — মৌলিক / আসল"],
+adv:["originally — মূলত / প্রথমে"]
+}
+},
+{
+base:"Participatory", meaning:"অংশগ্রহণমূলক",
+columns:{
+v:["participate — অংশগ্রহণ করা"],
+n:["participation — অংশগ্রহণ", "participant — অংশগ্রহণকারী"],
+adj:["participatory — অংশগ্রহণমূলক"],
+adv:["__"]
+}
+},
+{
+base:"Perceive", meaning:"উপলব্ধি করা",
+columns:{
+v:["perceive — উপলব্ধি করা"],
+n:["perception — উপলব্ধি", "perceiver — উপলব্ধিকারী"],
+adj:["perceptive — তীক্ষ্ণ উপলব্ধিসম্পন্ন", "perceptible — অনুভবযোগ্য"],
+adv:["perceptively — সূক্ষ্মভাবে উপলব্ধি করে"]
+}
+},
+{
+base:"Permit", meaning:"অনুমতি দেওয়া",
+columns:{
+v:["permit — অনুমতি দেওয়া"],
+n:["permission — অনুমতি", "permit — অনুমতিপত্র"],
+adj:["permissible — অনুমোদনযোগ্য", "permitted — অনুমোদিত"],
+adv:["permissibly — অনুমোদিতভাবে"]
+}
+},
+{
+base:"Persuasion", meaning:"প্ররোচনা / রাজি করানো",
+columns:{
+v:["persuade — রাজি করানো"],
+n:["persuasion — প্ররোচনা", "persuasiveness — প্রভাবিত করার ক্ষমতা"],
+adj:["persuasive — প্রভাব বিস্তারকারী"],
+adv:["persuasively — প্রভাব বিস্তার করে"]
+}
+},
+{
+base:"Photograph", meaning:"ছবি তোলা",
+columns:{
+v:["photograph — ছবি তোলা"],
+n:["photograph — আলোকচিত্র", "photographer — আলোকচিত্রী", "photography — আলোকচিত্রবিদ্যা"],
+adj:["photographic — আলোকচিত্র-সংক্রান্ত", "photographed — ছবি তোলা হয়েছে এমন"],
+adv:["photographically — আলোকচিত্রের মাধ্যমে"]
+}
+},
+{
+base:"Photogenic", meaning:"ছবিতে সুন্দর দেখায় এমন",
+columns:{
+v:["__"],
+n:["photogenicity — ছবিতে আকর্ষণীয় দেখানোর বৈশিষ্ট্য"],
+adj:["photogenic — ছবিতে সুন্দর দেখায় এমন"],
+adv:["__"]
+}
+},
+{
+base:"Physical", meaning:"শারীরিক",
+columns:{
+v:["__"],
+n:["physics — পদার্থবিজ্ঞান", "physicist — পদার্থবিজ্ঞানী", "physicality — শারীরিক বৈশিষ্ট্য"],
+adj:["physical — শারীরিক", "physicochemical — ভৌত-রাসায়নিক"],
+adv:["physically — শারীরিকভাবে"]
+}
+},
+{
+base:"Please", meaning:"সন্তুষ্ট করা",
+columns:{
+v:["please — সন্তুষ্ট করা"],
+n:["pleasure — আনন্দ / সন্তুষ্টি"],
+adj:["pleasant — মনোরম", "pleased — সন্তুষ্ট", "pleasing — আনন্দদায়ক"],
+adv:["pleasantly — মনোরমভাবে", "pleasingly — আনন্দদায়কভাবে"]
+}
+},
+{
+base:"Possibility", meaning:"সম্ভাবনা",
+columns:{
+v:["__"],
+n:["possibility — সম্ভাবনা", "possibility — সম্ভাব্য ঘটনা"],
+adj:["possible — সম্ভব", "impossible — অসম্ভব"],
+adv:["possibly — সম্ভবত"]
+}
+},
+{
+base:"Potential", meaning:"সম্ভাব্য / সম্ভাবনাময়",
+columns:{
+v:["__"],
+n:["potential — সম্ভাবনা", "potentiality — সম্ভাবনাময়তা"],
+adj:["potential — সম্ভাব্য / সম্ভাবনাময়"],
+adv:["potentially — সম্ভাব্যভাবে"]
+}
+},
+{
+base:"Practical", meaning:"ব্যবহারিক",
+columns:{
+v:["practice — অনুশীলন করা"],
+n:["practicality — ব্যবহারিকতা", "practical — ব্যবহারিক পরীক্ষা"],
+adj:["practical — ব্যবহারিক", "practicable — বাস্তবায়নযোগ্য"],
+adv:["practically — ব্যবহারিকভাবে / প্রায়"]
+}
+},
+{
+base:"Precise", meaning:"নির্ভুল / সুনির্দিষ্ট",
+columns:{
+v:["__"],
+n:["precision — নির্ভুলতা", "preciseness — সুনির্দিষ্টতা"],
+adj:["precise — নির্ভুল", "imprecise — অনির্ভুল"],
+adv:["precisely — সুনির্দিষ্টভাবে"]
+}
+},
+{
+base:"Predictable", meaning:"অনুমানযোগ্য",
+columns:{
+v:["predict — পূর্বাভাস দেওয়া"],
+n:["predictability — অনুমানযোগ্যতা", "prediction — পূর্বাভাস"],
+adj:["predictable — অনুমানযোগ্য", "unpredictable — অননুমেয়"],
+adv:["predictably — অনুমানযোগ্যভাবে"]
+}
+},
+{
+base:"Preference", meaning:"পছন্দ / অগ্রাধিকার",
+columns:{
+v:["prefer — বেশি পছন্দ করা"],
+n:["preference — পছন্দ / অগ্রাধিকার"],
+adj:["preferable — অধিক পছন্দনীয়", "preferential — অগ্রাধিকারমূলক"],
+adv:["preferentially — অগ্রাধিকার দিয়ে"]
+}
+},
+{
+base:"Preparation", meaning:"প্রস্তুতি",
+columns:{
+v:["prepare — প্রস্তুত করা"],
+n:["preparation — প্রস্তুতি", "preparedness — প্রস্তুত অবস্থা"],
+adj:["prepared — প্রস্তুত", "preparatory — প্রস্তুতিমূলক"],
+adv:["preparedly — প্রস্তুতভাবে"]
+}
+},
+{
+base:"Presentation", meaning:"উপস্থাপনা",
+columns:{
+v:["present — উপস্থাপন করা"],
+n:["presentation — উপস্থাপনা", "presenter — উপস্থাপক"],
+adj:["presentable — উপস্থাপনযোগ্য", "presentational — উপস্থাপনাসংক্রান্ত"],
+adv:["presentably — উপস্থাপনযোগ্যভাবে"]
+}
+},
+{
+base:"Pressure", meaning:"চাপ",
+columns:{
+v:["pressure — চাপ প্রয়োগ করা"],
+n:["pressure — চাপ", "pressurization — চাপ সৃষ্টি"],
+adj:["pressurized — চাপযুক্ত", "pressurised — চাপযুক্ত"],
+adv:["__"]
+}
+},
+{
+base:"Productive", meaning:"উৎপাদনশীল",
+columns:{
+v:["produce — উৎপাদন করা"],
+n:["productivity — উৎপাদনশীলতা", "productiveness — উৎপাদনক্ষমতা"],
+adj:["productive — উৎপাদনশীল", "unproductive — অনুৎপাদনশীল"],
+adv:["productively — উৎপাদনশীলভাবে"]
+}
+},
+{
+base:"Professional", meaning:"পেশাদার",
+columns:{
+v:["professionalize — পেশাদারিত্বে উন্নীত করা"],
+n:["profession — পেশা", "professionalism — পেশাদারিত্ব", "professional — পেশাজীবী"],
+adj:["professional — পেশাদার", "professionalized — পেশাদার করা হয়েছে এমন"],
+adv:["professionally — পেশাদারভাবে"]
+}
+},
+{
+base:"Proficient", meaning:"দক্ষ",
+columns:{
+v:["__"],
+n:["proficiency — দক্ষতা"],
+adj:["proficient — দক্ষ"],
+adv:["proficiently — দক্ষতার সঙ্গে"]
+}
+},
+{
+base:"Protection", meaning:"সুরক্ষা",
+columns:{
+v:["protect — সুরক্ষা দেওয়া"],
+n:["protection — সুরক্ষা", "protector — রক্ষক"],
+adj:["protective — সুরক্ষামূলক", "protected — সুরক্ষিত"],
+adv:["protectively — সুরক্ষামূলকভাবে"]
+}
+},
+{
+base:"Qualification", meaning:"যোগ্যতা",
+columns:{
+v:["qualify — যোগ্যতা অর্জন করা"],
+n:["qualification — যোগ্যতা", "qualifier — যোগ্যতাসূচক বিষয়"],
+adj:["qualified — যোগ্য", "qualifying — যোগ্যতা নির্ধারণকারী"],
+adv:["__"]
+}
+},
+{
+base:"Realistic", meaning:"বাস্তবসম্মত",
+columns:{
+v:["realize — উপলব্ধি করা"],
+n:["realism — বাস্তববাদ", "realist — বাস্তববাদী"],
+adj:["realistic — বাস্তবসম্মত", "unrealistic — অবাস্তব"],
+adv:["realistically — বাস্তবসম্মতভাবে"]
+}
+},
+{
+base:"Recognition", meaning:"স্বীকৃতি",
+columns:{
+v:["recognize — স্বীকৃতি দেওয়া / চিনতে পারা"],
+n:["recognition — স্বীকৃতি", "recognizer — শনাক্তকারী"],
+adj:["recognizable — চেনা যায় এমন", "recognized — স্বীকৃত"],
+adv:["recognizably — চেনা যায় এমনভাবে"]
+}
+},
+{
+base:"Reduction", meaning:"হ্রাস",
+columns:{
+v:["reduce — কমানো"],
+n:["reduction — হ্রাস", "reducer — হ্রাসকারী"],
+adj:["reduced — হ্রাসকৃত", "reducible — হ্রাসযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Reference", meaning:"উল্লেখ / তথ্যসূত্র",
+columns:{
+v:["reference — উল্লেখ করা"],
+n:["reference — তথ্যসূত্র / উল্লেখ", "referrer — সুপারিশকারী"],
+adj:["referential — উল্লেখমূলক", "referable — উল্লেখযোগ্য"],
+adv:["referentially — উল্লেখের মাধ্যমে"]
+}
+},
+{
+base:"Regular", meaning:"নিয়মিত",
+columns:{
+v:["regularize — নিয়মিত করা"],
+n:["regularity — নিয়মিততা", "regularization — নিয়মিতকরণ"],
+adj:["regular — নিয়মিত", "irregular — অনিয়মিত"],
+adv:["regularly — নিয়মিতভাবে"]
+}
+},
+{
+base:"Related", meaning:"সম্পর্কিত",
+columns:{
+v:["relate — সম্পর্ক স্থাপন করা"],
+n:["relation — সম্পর্ক", "relationship — সম্পর্ক"],
+adj:["related — সম্পর্কিত", "relative — আপেক্ষিক / আত্মীয়"],
+adv:["relatively — তুলনামূলকভাবে"]
+}
+},
+{
+base:"Relevant", meaning:"প্রাসঙ্গিক",
+columns:{
+v:["__"],
+n:["relevance — প্রাসঙ্গিকতা", "irrelevance — অপ্রাসঙ্গিকতা"],
+adj:["relevant — প্রাসঙ্গিক", "irrelevant — অপ্রাসঙ্গিক"],
+adv:["relevantly — প্রাসঙ্গিকভাবে"]
+}
+},
+{
+base:"Reliable", meaning:"নির্ভরযোগ্য",
+columns:{
+v:["rely — নির্ভর করা"],
+n:["reliability — নির্ভরযোগ্যতা", "reliance — নির্ভরতা"],
+adj:["reliable — নির্ভরযোগ্য", "unreliable — অবিশ্বস্ত"],
+adv:["reliably — নির্ভরযোগ্যভাবে"]
+}
+},
+{
+base:"Remarkable", meaning:"উল্লেখযোগ্য",
+columns:{
+v:["remark — মন্তব্য করা"],
+n:["remark — মন্তব্য", "remarkableness — উল্লেখযোগ্যতা"],
+adj:["remarkable — উল্লেখযোগ্য", "unremarkable — উল্লেখযোগ্য নয় এমন"],
+adv:["remarkably — উল্লেখযোগ্যভাবে"]
+}
+},
+{
+base:"Responsible", meaning:"দায়িত্বশীল",
+columns:{
+v:["__"],
+n:["responsibility — দায়িত্ব", "responsibleness — দায়িত্বশীলতা"],
+adj:["responsible — দায়িত্বশীল", "irresponsible — দায়িত্বজ্ঞানহীন"],
+adv:["responsibly — দায়িত্বশীলভাবে"]
+}
+},
+{
+base:"Sensitive", meaning:"সংবেদনশীল",
+columns:{
+v:["sensitize — সংবেদনশীল করে তোলা"],
+n:["sensitivity — সংবেদনশীলতা", "sensitization — সংবেদনশীলকরণ"],
+adj:["sensitive — সংবেদনশীল", "insensitive — অনুভূতিহীন"],
+adv:["sensitively — সংবেদনশীলভাবে"]
+}
+},
+{
+base:"Significance", meaning:"তাৎপর্য / গুরুত্ব",
+columns:{
+v:["signify — বোঝানো / নির্দেশ করা"],
+n:["significance — তাৎপর্য", "signification — অর্থ / তাৎপর্য"],
+adj:["significant — গুরুত্বপূর্ণ", "insignificant — গুরুত্বহীন"],
+adv:["significantly — উল্লেখযোগ্যভাবে"]
+}
+},
+{
+base:"Similar", meaning:"একই রকম",
+columns:{
+v:["__"],
+n:["similarity — সাদৃশ্য", "similarity — মিল"],
+adj:["similar — একই রকম", "dissimilar — ভিন্ন"],
+adv:["similarly — একইভাবে"]
+}
+},
+{
+base:"Sincere", meaning:"আন্তরিক",
+columns:{
+v:["__"],
+n:["sincerity — আন্তরিকতা"],
+adj:["sincere — আন্তরিক", "insincere — কপট"],
+adv:["sincerely — আন্তরিকভাবে"]
+}
+},
+{
+base:"Social", meaning:"সামাজিক",
+columns:{
+v:["socialize — মেলামেশা করা"],
+n:["society — সমাজ", "socialization — সামাজিকীকরণ"],
+adj:["social — সামাজিক", "sociable — মিশুক"],
+adv:["socially — সামাজিকভাবে"]
+}
+},
+{
+base:"Sufficient", meaning:"যথেষ্ট",
+columns:{
+v:["suffice — যথেষ্ট হওয়া"],
+n:["sufficiency — পর্যাপ্ততা", "insufficiency — অপর্যাপ্ততা"],
+adj:["sufficient — যথেষ্ট", "insufficient — অপর্যাপ্ত"],
+adv:["sufficiently — যথেষ্ট পরিমাণে"]
+}
+},
+{
+base:"Suitable", meaning:"উপযুক্ত",
+columns:{
+v:["suit — মানানসই হওয়া"],
+n:["suitability — উপযুক্ততা", "suitableness — উপযোগিতা"],
+adj:["suitable — উপযুক্ত", "unsuitable — অনুপযুক্ত"],
+adv:["suitably — উপযুক্তভাবে"]
+}
+},
+{
+base:"Successful", meaning:"সফল",
+columns:{
+v:["__"],
+n:["success — সাফল্য", "successfulness — সফলতা"],
+adj:["successful — সফল", "unsuccessful — অসফল"],
+adv:["successfully — সফলভাবে"]
+}
+},
+{
+base:"Theoretical", meaning:"তাত্ত্বিক",
+columns:{
+v:["theorize — তত্ত্ব গঠন করা"],
+n:["theory — তত্ত্ব", "theorist — তাত্ত্বিক"],
+adj:["theoretical — তাত্ত্বিক", "theoretic — তত্ত্বসংক্রান্ত"],
+adv:["theoretically — তাত্ত্বিকভাবে"]
+}
+},
+{
+base:"Traditional", meaning:"ঐতিহ্যবাহী",
+columns:{
+v:["__"],
+n:["tradition — ঐতিহ্য / প্রথা", "traditionalism — ঐতিহ্যবাদ"],
+adj:["traditional — ঐতিহ্যবাহী", "traditionalist — ঐতিহ্যবাদী"],
+adv:["traditionally — ঐতিহ্যগতভাবে"]
+}
+},
+{
+base:"Understandable", meaning:"বোঝার উপযোগী",
+columns:{
+v:["understand — বোঝা"],
+n:["understanding — বোঝাপড়া / উপলব্ধি", "understandability — বোধগম্যতা"],
+adj:["understandable — বোধগম্য", "understood — বোঝা হয়েছে এমন"],
+adv:["understandably — স্বাভাবিকভাবেই / বোধগম্যভাবে"]
+}
+},
+{
+base:"Useful", meaning:"উপকারী",
+columns:{
+v:["utilize — ব্যবহার করা"],
+n:["usefulness — উপযোগিতা", "utility — উপযোগ"],
+adj:["useful — উপকারী", "useless — অকেজো"],
+adv:["usefully — উপকারীভাবে"]
+}
+},
+{
+base:"Visible", meaning:"দৃশ্যমান",
+columns:{
+v:["visualize — কল্পনায় দেখা / দৃশ্যায়ন করা"],
+n:["visibility — দৃশ্যমানতা", "visualization — দৃশ্যায়ন"],
+adj:["visible — দৃশ্যমান", "invisible — অদৃশ্য"],
+adv:["visibly — দৃশ্যত"]
+}
+},
+{
+base:"Voluntary", meaning:"স্বেচ্ছামূলক",
+columns:{
+v:["volunteer — স্বেচ্ছাসেবা করা"],
+n:["volunteer — স্বেচ্ছাসেবক", "volunteering — স্বেচ্ছাসেবা"],
+adj:["voluntary — স্বেচ্ছামূলক", "volunteered — স্বেচ্ছায় করা"],
+adv:["voluntarily — স্বেচ্ছায়"]
+}
+},
+{
+base:"Talk", meaning:"কথা বলা",
+columns:{
+v:["talk — কথা বলা"],
+n:["talk — আলোচনা / কথাবার্তা"],
+adj:["talkative — বাচাল"],
+adv:["__"]
+}
+},
+{
+base:"Taste", meaning:"স্বাদ নেওয়া",
+columns:{
+v:["taste — স্বাদ নেওয়া"],
+n:["taste — স্বাদ / রুচি"],
+adj:["tasty — সুস্বাদু"],
+adv:["__"]
+}
+},
+{
+base:"Tax", meaning:"কর আরোপ করা",
+columns:{
+v:["tax — কর আরোপ করা"],
+n:["tax — কর"],
+adj:["taxable — করযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Threaten", meaning:"হুমকি দেওয়া",
+columns:{
+v:["threaten — হুমকি দেওয়া"],
+n:["threat — হুমকি"],
+adj:["threatening — হুমকিমূলক"],
+adv:["threateningly — হুমকির সুরে"]
+}
+},
+{
+base:"Throw", meaning:"নিক্ষেপ করা",
+columns:{
+v:["throw — নিক্ষেপ করা"],
+n:["throw — নিক্ষেপ / ছোড়া"],
+adj:["thrown — নিক্ষিপ্ত"],
+adv:["__"]
+}
+},
+{
+base:"Touch", meaning:"স্পর্শ করা",
+columns:{
+v:["touch — স্পর্শ করা"],
+n:["touch — স্পর্শ"],
+adj:["touching — আবেগস্পর্শী"],
+adv:["touchingly — আবেগস্পর্শীভাবে"]
+}
+},
+{
+base:"Train", meaning:"প্রশিক্ষণ দেওয়া",
+columns:{
+v:["train — প্রশিক্ষণ দেওয়া"],
+n:["training — প্রশিক্ষণ"],
+adj:["trained — প্রশিক্ষিত"],
+adv:["__"]
+}
+},
+{
+base:"Transfer", meaning:"স্থানান্তর করা",
+columns:{
+v:["transfer — স্থানান্তর করা"],
+n:["transfer — স্থানান্তর"],
+adj:["transferable — স্থানান্তরযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Transform", meaning:"রূপান্তর করা",
+columns:{
+v:["transform — রূপান্তর করা"],
+n:["transformation — রূপান্তর"],
+adj:["transformative — পরিবর্তনকারী"],
+adv:["__"]
+}
+},
+{
+base:"Translate", meaning:"অনুবাদ করা",
+columns:{
+v:["translate — অনুবাদ করা"],
+n:["translation — অনুবাদ"],
+adj:["translated — অনূদিত"],
+adv:["__"]
+}
+},
+{
+base:"Transport", meaning:"পরিবহন করা",
+columns:{
+v:["transport — পরিবহন করা"],
+n:["transport — পরিবহন"],
+adj:["transportable — পরিবহনযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Travel", meaning:"ভ্রমণ করা",
+columns:{
+v:["travel — ভ্রমণ করা"],
+n:["travel — ভ্রমণ"],
+adj:["traveling — ভ্রমণরত"],
+adv:["__"]
+}
+},
+{
+base:"Treat", meaning:"আচরণ করা / চিকিৎসা করা",
+columns:{
+v:["treat — আচরণ করা / চিকিৎসা করা"],
+n:["treatment — চিকিৎসা / আচরণ"],
+adj:["treatable — চিকিৎসাযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Trust", meaning:"বিশ্বাস করা",
+columns:{
+v:["trust — বিশ্বাস করা"],
+n:["trust — বিশ্বাস"],
+adj:["trustworthy — বিশ্বাসযোগ্য"],
+adv:["trustworthily — বিশ্বাসযোগ্যভাবে"]
+}
+},
+{
+base:"Try", meaning:"চেষ্টা করা",
+columns:{
+v:["try — চেষ্টা করা"],
+n:["try — চেষ্টা"],
+adj:["trying — কঠিন / কষ্টকর"],
+adv:["__"]
+}
+},
+{
+base:"Turn", meaning:"ঘোরা / ঘুরানো",
+columns:{
+v:["turn — ঘোরা / ঘুরানো"],
+n:["turn — পালা / মোড়"],
+adj:["turning — বাঁক নেওয়ার"],
+adv:["__"]
+}
+},
+{
+base:"Unite", meaning:"একত্রিত করা",
+columns:{
+v:["unite — একত্রিত করা"],
+n:["unity — ঐক্য","union — সংঘ / মিলন"],
+adj:["united — ঐক্যবদ্ধ"],
+adv:["__"]
+}
+},
+{
+base:"Update", meaning:"হালনাগাদ করা",
+columns:{
+v:["update — হালনাগাদ করা"],
+n:["update — হালনাগাদ তথ্য"],
+adj:["updated — হালনাগাদ করা"],
+adv:["__"]
+}
+},
+{
+base:"Upgrade", meaning:"উন্নত করা",
+columns:{
+v:["upgrade — উন্নত করা"],
+n:["upgrade — উন্নয়ন / উন্নত সংস্করণ"],
+adj:["upgraded — উন্নত"],
+adv:["__"]
+}
+},
+{
+base:"Upload", meaning:"আপলোড করা",
+columns:{
+v:["upload — আপলোড করা"],
+n:["upload — আপলোড"],
+adj:["uploaded — আপলোড করা"],
+adv:["__"]
+}
+},
+{
+base:"Urge", meaning:"তাগিদ দেওয়া",
+columns:{
+v:["urge — তাগিদ দেওয়া"],
+n:["urge — প্রবল ইচ্ছা / তাগিদ"],
+adj:["urgent — জরুরি"],
+adv:["urgently — জরুরিভাবে"]
+}
+},
+{
+base:"Vote", meaning:"ভোট দেওয়া",
+columns:{
+v:["vote — ভোট দেওয়া"],
+n:["vote — ভোট"],
+adj:["voting — ভোটদান-সংক্রান্ত"],
+adv:["__"]
+}
+},
+{
+base:"Wait", meaning:"অপেক্ষা করা",
+columns:{
+v:["wait — অপেক্ষা করা"],
+n:["wait — অপেক্ষা"],
+adj:["waiting — অপেক্ষমাণ"],
+adv:["__"]
+}
+},
+{
+base:"Wake", meaning:"জাগা / জাগানো",
+columns:{
+v:["wake — জাগা / জাগানো"],
+n:["wakefulness — জাগ্রত অবস্থা"],
+adj:["awake — জাগ্রত"],
+adv:["__"]
+}
+},
+{
+base:"Walk", meaning:"হাঁটা",
+columns:{
+v:["walk — হাঁটা"],
+n:["walk — হাঁটা / পদচারণা"],
+adj:["walkable — হেঁটে চলার উপযোগী"],
+adv:["__"]
+}
+},
+{
+base:"Want", meaning:"চাওয়া",
+columns:{
+v:["want — চাওয়া"],
+n:["want — অভাব / প্রয়োজন"],
+adj:["wanted — কাঙ্ক্ষিত"],
+adv:["__"]
+}
+},
+{
+base:"Warn", meaning:"সতর্ক করা",
+columns:{
+v:["warn — সতর্ক করা"],
+n:["warning — সতর্কবার্তা"],
+adj:["warning — সতর্কতামূলক"],
+adv:["__"]
+}
+},
+{
+base:"Wash", meaning:"ধোয়া",
+columns:{
+v:["wash — ধোয়া"],
+n:["wash — ধোয়া / ধৌতকরণ"],
+adj:["washable — ধোয়া যায় এমন"],
+adv:["__"]
+}
+},
+{
+base:"Watch", meaning:"দেখা / নজর রাখা",
+columns:{
+v:["watch — দেখা / নজর রাখা"],
+n:["watch — ঘড়ি / নজরদারি"],
+adj:["watchful — সতর্ক"],
+adv:["watchfully — সতর্কভাবে"]
+}
+},
+{
+base:"Wear", meaning:"পরা",
+columns:{
+v:["wear — পরা"],
+n:["wear — পরিধান / ক্ষয়"],
+adj:["wearable — পরিধানযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Weigh", meaning:"ওজন করা",
+columns:{
+v:["weigh — ওজন করা"],
+n:["weight — ওজন"],
+adj:["weighty — গুরুত্বপূর্ণ / ভারী"],
+adv:["__"]
+}
+},
+{
+base:"Welcome", meaning:"স্বাগত জানানো",
+columns:{
+v:["welcome — স্বাগত জানানো"],
+n:["welcome — স্বাগত"],
+adj:["welcome — স্বাগতযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Whisper", meaning:"ফিসফিস করে বলা",
+columns:{
+v:["whisper — ফিসফিস করে বলা"],
+n:["whisper — ফিসফিসানি"],
+adj:["whispered — ফিসফিস করে বলা"],
+adv:["__"]
+}
+},
+{
+base:"Whistle", meaning:"শিস দেওয়া",
+columns:{
+v:["whistle — শিস দেওয়া"],
+n:["whistle — শিস"],
+adj:["whistling — শিস দেওয়ার"],
+adv:["__"]
+}
+},
+{
+base:"Widen", meaning:"প্রশস্ত করা",
+columns:{
+v:["widen — প্রশস্ত করা"],
+n:["width — প্রস্থ"],
+adj:["wide — প্রশস্ত"],
+adv:["widely — ব্যাপকভাবে"]
+}
+},
+{
+base:"Win", meaning:"জয়ী হওয়া",
+columns:{
+v:["win — জয়ী হওয়া"],
+n:["win — জয়","winner — বিজয়ী"],
+adj:["winning — বিজয়ী"],
+adv:["winningly — আকর্ষণীয়ভাবে"]
+}
+},
+{
+base:"Withdraw", meaning:"প্রত্যাহার করা",
+columns:{
+v:["withdraw — প্রত্যাহার করা"],
+n:["withdrawal — প্রত্যাহার"],
+adj:["withdrawn — অন্তর্মুখী / প্রত্যাহৃত"],
+adv:["__"]
+}
+},
+{
+base:"Witness", meaning:"প্রত্যক্ষ করা",
+columns:{
+v:["witness — প্রত্যক্ষ করা"],
+n:["witness — সাক্ষী"],
+adj:["witnessed — প্রত্যক্ষ করা হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Yell", meaning:"চিৎকার করা",
+columns:{
+v:["yell — চিৎকার করা"],
+n:["yell — চিৎকার"],
+adj:["yelling — চিৎকাররত"],
+adv:["__"]
+}
+},
+{
+base:"Yield", meaning:"উৎপাদন করা / নতি স্বীকার করা",
+columns:{
+v:["yield — উৎপাদন করা / নতি স্বীকার করা"],
+n:["yield — উৎপাদন / ফলন"],
+adj:["yielding — নমনীয়"],
+adv:["yieldingly — নমনীয়ভাবে"]
+}
+},
+{
+base:"Zip", meaning:"জিপ লাগানো",
+columns:{
+v:["zip — জিপ লাগানো"],
+n:["zip — জিপ / দ্রুত চলা"],
+adj:["zipped — জিপ লাগানো"],
+adv:["__"]
+}
+},
+{
+base:"Zoom", meaning:"দ্রুত এগিয়ে যাওয়া",
+columns:{
+v:["zoom — দ্রুত এগিয়ে যাওয়া"],
+n:["zoom — জুম / দ্রুত গতি"],
+adj:["zoomed — জুম করা"],
+adv:["__"]
+}
+},
+{
+base:"Zone", meaning:"এলাকা ভাগ করা",
+columns:{
+v:["zone — এলাকা ভাগ করা"],
+n:["zone — অঞ্চল / এলাকা"],
+adj:["zonal — অঞ্চলভিত্তিক"],
+adv:["zonally — অঞ্চলভিত্তিকভাবে"]
+}
+},
+{
+base:"Tolerate", meaning:"সহ্য করা",
+columns:{
+v:["tolerate — সহ্য করা"],
+n:["tolerance — সহনশীলতা"],
+adj:["tolerant — সহনশীল"],
+adv:["tolerantly — সহনশীলভাবে"]
+}
+},
+{
+base:"Target", meaning:"লক্ষ্য নির্ধারণ করা",
+columns:{
+v:["target — লক্ষ্য নির্ধারণ করা"],
+n:["target — লক্ষ্য"],
+adj:["targeted — লক্ষ্যভিত্তিক"],
+adv:["__"]
+}
+},
+{
+base:"Trade", meaning:"বাণিজ্য করা",
+columns:{
+v:["trade — বাণিজ্য করা"],
+n:["trade — বাণিজ্য"],
+adj:["tradeable — কেনাবেচাযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Tidy", meaning:"গোছানো",
+columns:{
+v:["tidy — গোছানো"],
+n:["tidiness — গোছানো অবস্থা"],
+adj:["tidy — গোছানো"],
+adv:["tidily — গোছানোভাবে"]
+}
+},
+{
+base:"Tie", meaning:"বাঁধা",
+columns:{
+v:["tie — বাঁধা"],
+n:["tie — বন্ধন / টাই"],
+adj:["tied — বাঁধা"],
+adv:["__"]
+}
+},
+{
+base:"Test", meaning:"পরীক্ষা করা",
+columns:{
+v:["test — পরীক্ষা করা"],
+n:["test — পরীক্ষা"],
+adj:["testable — পরীক্ষাযোগ্য"],
+adv:["__"]
+}
+},
+{
+base:"Tend", meaning:"প্রবণ হওয়া",
+columns:{
+v:["tend — প্রবণ হওয়া / দেখাশোনা করা"],
+n:["tendency — প্রবণতা"],
+adj:["tendentious — পক্ষপাতদুষ্ট"],
+adv:["__"]
+}
+},
+{
+base:"Uncover", meaning:"উন্মোচন করা",
+columns:{
+v:["uncover — উন্মোচন করা"],
+n:["uncovering — উন্মোচন"],
+adj:["uncovered — অনাবৃত"],
+adv:["__"]
+}
+},
+{
+base:"Undo", meaning:"পূর্বাবস্থায় ফিরিয়ে নেওয়া",
+columns:{
+v:["undo — পূর্বাবস্থায় ফিরিয়ে নেওয়া"],
+n:["undoing — ধ্বংসের কারণ / বাতিলকরণ"],
+adj:["undone — বাতিল / অসমাপ্ত"],
+adv:["__"]
+}
+},
+{
+base:"Unpack", meaning:"প্যাকেট খুলে জিনিস বের করা",
+columns:{
+v:["unpack — প্যাকেট খুলে জিনিস বের করা"],
+n:["unpacking — প্যাকেট খোলা"],
+adj:["unpacked — প্যাকেট খোলা হয়েছে এমন"],
+adv:["__"]
+}
+},
+{
+base:"Utilize", meaning:"ব্যবহার করা",
+columns:{
+v:["utilize — ব্যবহার করা"],
+n:["utilization — ব্যবহার"],
+adj:["utilized — ব্যবহৃত"],
+adv:["__"]
+}
+}
+];
+const rows=document.getElementById("wordRows"), search=document.getElementById("search"), count=document.getElementById("count");
+function renderWords(query=""){
+ rows.innerHTML="";
+ const q=query.trim().toLowerCase();
+ const filtered=words.filter(item=>(item.base+" "+item.meaning+" "+Object.values(item.columns).flat().join(" ")).toLowerCase().includes(q));
+ count.textContent="Showing "+filtered.length+" of "+words.length+" available word families (600 planned)";
+ if(!filtered.length){rows.innerHTML='<tr><td colspan="5" class="empty">No matching word found.</td></tr>';return;}
+ filtered.forEach(item=>{
+  const tr=document.createElement("tr");
+  const values=[item.base+" ("+item.meaning+")",item.columns.v.length?item.columns.v.join("; "):"__",item.columns.n.length?item.columns.n.join("; "):"__",item.columns.adj.length?item.columns.adj.join("; "):"__",item.columns.adv.length?item.columns.adv.join("; "):"__"];
+  values.forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});
+  rows.appendChild(tr);
+ });
+}
+search.addEventListener("input",()=>renderWords(search.value));renderWords();
+</script></body></html>
